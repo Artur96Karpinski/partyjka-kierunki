@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierwsza partia, podgląd 12 ramek</title>
+<style>
+  body{ margin:0; padding:32px; background:#D9D3D6; font:15px/1.4 system-ui, sans-serif; color:#241C21; }
+  h1{ font-size:22px; margin:0 0 4px; }
+  p.lead{ margin:0 0 24px; color:#5B4F56; max-width:70ch; }
+  section{ margin-bottom:40px; }
+  h2{ font-size:17px; margin:0 0 12px; }
+  .row{ display:flex; flex-wrap:wrap; gap:24px; align-items:flex-start; }
+  figure{ margin:0; }
+  figcaption{ font-size:13px; color:#5B4F56; margin-bottom:6px; }
+  .phone{ width:360px; height:740px; border:0; border-radius:12px; background:#fff; display:block; }
+  .desk{ width:640px; height:400px; overflow:hidden; border-radius:10px; background:#fff; position:relative; }
+  .desk iframe{ width:1280px; height:800px; border:0; transform:scale(.5); transform-origin:0 0; position:absolute; left:0; top:0; }
+</style>
+</head>
+<body>
+<h1>Pierwsza partia</h1>
+<p class="lead">3 ekrany × 360×740 i 1280×800 (skala 50%) × jasny i ciemny. Lobby jasne pokazuje nowego gracza, ciemne powracającego. Nick jasny jest poprawny, ciemny pokazuje błąd walidacji. Partia jasna to start z pierwszą podpowiedzią, ciemna to obowiązkowe bicie z podpowiedzią.</p>
+<div id="out"></div>
+<script>
+const screens = [
+  { id:"lobby", name:"Lobby", light:"state=nowy", dark:"state=powracajacy" },
+  { id:"nick", name:"Edytor nicku", light:"state=nowy", dark:"state=powracajacy&nick=Ola%20Kot" },
+  { id:"game", name:"Partia", light:"state=nowy&step=start", dark:"state=nowy&step=bicie" },
+];
+const out = document.getElementById("out");
+for (const s of screens){
+  const sec = document.createElement("section");
+  sec.innerHTML = `<h2>${s.name}</h2><div class="row"></div>`;
+  const row = sec.querySelector(".row");
+  for (const theme of ["light", "dark"]){
+    const url = `index.html?screen=${s.id}&theme=${theme}&chrome=0&${s[theme]}`;
+    const label = theme === "light" ? "jasny" : "ciemny";
+    row.insertAdjacentHTML("beforeend",
+      `<figure><figcaption>${label}, 360×740</figcaption><iframe class="phone" src="${url}" title="${s.name}, ${label}, telefon"></iframe></figure>
+       <figure><figcaption>${label}, 1280×800</figcaption><div class="desk"><iframe src="${url}" title="${s.name}, ${label}, desktop" tabindex="-1"></iframe></div></figure>`);
+  }
+  out.appendChild(sec);
+}
+</script>
+</body>
+</html>

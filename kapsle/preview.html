@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapsle: tablica prezentacyjna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
+<style>
+  :root { --bg: #E3E4DF; --ink: #1E2328; --muted: #50575C; --plate: #1E3F94; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 64px; background: var(--bg); color: var(--ink);
+    font: 400 16px/1.5 "Sofia Sans", system-ui, sans-serif;
+  }
+  header { max-width: 1400px; margin: 0 auto 32px; }
+  h1 { margin: 0; font: 800 52px/1 "Sofia Sans Extra Condensed", sans-serif; color: var(--plate); }
+  header p { margin: 8px 0 0; max-width: 70ch; color: var(--muted); }
+  section { max-width: 1400px; margin: 0 auto 56px; }
+  h2 { margin: 0 0 16px; font: 800 34px/1 "Sofia Sans Extra Condensed", sans-serif; }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .phone iframe { width: 360px; height: 740px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 0 0 6px var(--ink); display: block; }
+  .desk { width: 640px; height: 400px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 4px var(--ink); }
+  .desk iframe { width: 1280px; height: 800px; border: 0; transform: scale(.5); transform-origin: 0 0; display: block; }
+  .phone { margin: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kapsle</h1>
+  <p>Kierunek wizualny dla Partyjki: park, betonowe stoliki z planszą z lastryka, kapsle od oranżady zamiast pionów, emaliowane tabliczki zamiast kart. Każdy ekran w rozmiarze 360×740 i 1280×800 (desktop pomniejszony o połowę), w jasnym i ciemnym motywie. Pełna makieta: <a href="index.html">index.html</a>.</p>
+</header>
+<main id="boards"></main>
+<script>
+  var screens = [['lobby', 'Lobby'], ['nick', 'Edytor nicku'], ['game', 'Partia warcabów']];
+  var themes = [['light', 'jasny'], ['dark', 'ciemny']];
+  var out = '';
+  screens.forEach(function (s) {
+    out += '<section><h2>' + s[1] + '</h2><div class="row">';
+    themes.forEach(function (t) {
+      var src = 'index.html?screen=' + s[0] + '&theme=' + t[0] + '&demo=0';
+      out += '<figure class="phone"><iframe loading="lazy" src="' + src + '" title="' + s[1] + ', telefon 360×740, motyw ' + t[1] + '"></iframe><figcaption>Telefon 360×740, motyw ' + t[1] + '</figcaption></figure>';
+    });
+    themes.forEach(function (t) {
+      var src = 'index.html?screen=' + s[0] + '&theme=' + t[0] + '&demo=0';
+      out += '<figure><div class="desk"><iframe loading="lazy" src="' + src + '" title="' + s[1] + ', desktop 1280×800, motyw ' + t[1] + '" tabindex="-1"></iframe></div><figcaption>Desktop 1280×800 (skala 50%), motyw ' + t[1] + '</figcaption></figure>';
+    });
+    out += '</div></section>';
+  });
+  document.getElementById('boards').innerHTML = out;
+</script>
+</body>
+</html>

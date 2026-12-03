@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Na żywo: podgląd 12 ramek</title>
+<style>
+  body{margin:0;padding:24px;background:#D5DBD3;font:14px/1.4 system-ui,sans-serif;color:#182A26}
+  h1{font-size:20px;margin:0 0 4px}
+  p.lead{margin:0 0 20px;color:#4A5C56}
+  section{margin-bottom:32px}
+  h2{font-size:16px;margin:0 0 10px}
+  .row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+  figure{margin:0}
+  figcaption{font-size:12px;color:#4A5C56;margin-top:6px}
+  .frame{overflow:hidden;border:2px solid #182A26;border-radius:6px;background:#fff}
+  .frame iframe{border:0;transform-origin:0 0;display:block}
+  .phone{width:216px;height:444px}
+  .phone iframe{width:360px;height:740px;transform:scale(.6)}
+  .desk{width:512px;height:320px}
+  .desk iframe{width:1280px;height:800px;transform:scale(.4)}
+</style>
+</head>
+<body>
+<h1>Kierunek „Na żywo”</h1>
+<p class="lead">3 ekrany × 360×740 i 1280×800 × jasny i ciemny. Ramki są przeskalowane, makieta bez przełącznika (<code>chrome=0</code>).</p>
+<main id="out"></main>
+<script>
+const screens = [['lobby','Lobby'],['nick','Edytor nicku'],['game','Partia']];
+const out = document.getElementById('out');
+for (const [s, label] of screens) {
+  const sec = document.createElement('section');
+  sec.innerHTML = `<h2>${label}</h2><div class="row"></div>`;
+  const row = sec.querySelector('.row');
+  for (const [w, h, cls] of [[360,740,'phone'],[1280,800,'desk']]) {
+    for (const t of ['light','dark']) {
+      const f = document.createElement('figure');
+      f.innerHTML = `<div class="frame ${cls}"><iframe title="${label}, ${w}×${h}, ${t === 'light' ? 'jasny' : 'ciemny'}" src="index.html?screen=${s}&theme=${t}&chrome=0" loading="eager"></iframe></div><figcaption>${w}×${h}, ${t === 'light' ? 'jasny' : 'ciemny'}</figcaption>`;
+      row.appendChild(f);
+    }
+  }
+  out.appendChild(sec);
+}
+</script>
+</body>
+</html>

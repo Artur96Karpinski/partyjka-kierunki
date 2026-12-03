@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partyjka, kierunek „Świetlica”</title>
+<meta name="theme-color" content="#D7DDD5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --lino:#D7DDD5; --lino-2:#D0D7CE; --fuga:#C3CBC2;
+  --sciana:#E5E7E0; --listwa:#9AA59E;
+  --regal-tyl:#CDBB98; --regal-rama:#87653F; --polka:#A47A4A; --polka-kant:#C99D67;
+  --blat:#EAD9B5; --blat-kant:#C7AE80; --blat-gra:#E3D0A8; --sloje:rgba(140,105,60,.07);
+  --tusz:#1E2B27; --tusz-2:#4D5A55;
+  --papier:#FBF7EC; --na-papierze:#1E2B27; --papier-tusz-2:#55605B; --linia-zeszytu:#B9C8DA;
+  --arkusz:#F5F7F3;
+  --akcent:#4A3B8C; --na-akcencie:#FFFFFF; --akcent-mieki:#E3DDF4;
+  --wolne:#F0B429; --na-wolnym:#1E2B27;
+  --obrys:#6B7772;
+  --danger:#B3261E; --na-danger:#FFFFFF;
+  --warn-tlo:#FFF0C7; --warn:#5E4100;
+  --focus:#1A5FD0;
+  --scrim:rgb(20 28 25 / .45);
+  --lampa:none;
+  --cien:0 1px 0 rgb(30 43 39 / .18), 0 8px 18px -8px rgb(30 43 39 / .45);
+  --krzeslo:#33463F;
+  --sq-l:#EAE0C8; --sq-d:#557265;
+  --rama-planszy:#6C5234;
+  --f-display:"Anybody","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --dur-fast:150ms; --dur-move:250ms; --dur-sheet:200ms;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --s:1;
+}
+[data-theme="dark"]{
+  /* wieczór w świetlicy: górne światło zgaszone, świecą lampy nad stolikami */
+  --lino:#17201D; --lino-2:#1A2420; --fuga:#212C28;
+  --sciana:#121816; --listwa:#3A4540;
+  --regal-tyl:#251F18; --regal-rama:#5B452E; --polka:#6E5236; --polka-kant:#94714C;
+  --blat:#3B342A; --blat-kant:#54493A; --blat-gra:#231F1A; --sloje:rgba(255,220,170,.03);
+  --tusz:#ECE6D7; --tusz-2:#AAB4AE;
+  --papier:#ECE3CF; --na-papierze:#1E2B27; --papier-tusz-2:#4F5A55; --linia-zeszytu:#9FB0C4;
+  --arkusz:#1F2825;
+  --akcent:#B9A8FF; --na-akcencie:#1A1530; --akcent-mieki:#2E2850;
+  --wolne:#F5C451; --na-wolnym:#1E2B27;
+  --obrys:#83908A;
+  --danger:#FF8A80; --na-danger:#1A1530;
+  --warn-tlo:#3A3016; --warn:#F2C46B;
+  --focus:#8AB4FF;
+  --scrim:rgb(0 0 0 / .6);
+  --lampa:radial-gradient(closest-side, rgb(255 206 140 / .20), rgb(255 206 140 / .07) 60%, rgb(255 206 140 / 0));
+  --cien:0 1px 0 rgb(0 0 0 / .5), 0 10px 22px -8px rgb(0 0 0 / .8);
+  --krzeslo:#56675F;
+  --rama-planszy:#4A3824;
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--f-body);font-size:16px;line-height:1.5;color:var(--tusz);background:var(--lino);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.ekran{display:none}
+.ekran.on{display:block}
+svg{display:block}
+
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:2px solid transparent;font-weight:700;font-size:16px;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:transform var(--dur-fast) ease-out}
+.btn:active{transform:scale(.98)}
+.btn-glowny{background:var(--akcent);color:var(--na-akcencie)}
+.btn-drugi{border-color:var(--obrys);color:var(--tusz)}
+.btn-niebezp{background:var(--danger);color:var(--na-danger)}
+.btn-lg{min-height:52px;font-size:17px;width:100%}
+.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.ikona{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}
+.ikona svg{width:24px;height:24px}
+
+/* ============ MOCK CHROME ============ */
+.makieta{position:fixed;z-index:90;top:6px;left:50%;transform:translateX(-50%);font-size:13px}
+.makieta summary{list-style:none;cursor:pointer;background:#1E2B27;color:#fff;border-radius:99px;padding:4px 12px;opacity:.85}
+.makieta summary::-webkit-details-marker{display:none}
+.makieta div{margin-top:6px;background:#fff;color:#1E2B27;border-radius:10px;padding:10px;display:grid;gap:8px;box-shadow:0 8px 24px rgb(0 0 0 / .3);min-width:230px}
+.makieta label{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:6px}
+.makieta select{font:inherit;min-height:32px}
+.bez-chrome .makieta{display:none}
+
+/* ============ LOBBY ============ */
+.naglowek{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));background:var(--sciana);min-height:60px}
+.marka{display:flex;align-items:flex-end;gap:6px;color:var(--tusz);text-decoration:none;min-height:44px}
+.marka svg{width:40px;height:34px}
+.marka-slowo{font-family:var(--f-display);font-weight:800;font-stretch:122%;font-size:24px;line-height:1;letter-spacing:-.01em;padding-bottom:4px}
+.wiz-moja{display:flex;align-items:center;gap:6px;min-height:44px;max-width:60%;padding:0 6px 0 0;border-radius:4px;background:var(--papier);color:var(--na-papierze);box-shadow:var(--cien);position:relative;overflow:hidden}
+.wiz-moja::before{content:"";align-self:stretch;width:7px;background:var(--akcent);flex:none}
+.wiz-moja .wiz-tekst{display:grid;line-height:1.1;padding:4px 0 4px 4px;min-width:0}
+.wiz-moja small{font-size:12px;color:var(--papier-tusz-2)}
+.wiz-moja b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wiz-moja svg{width:20px;height:20px;flex:none;color:var(--papier-tusz-2)}
+
+.sala-uklad{display:block}
+.sciana{background:var(--sciana);padding:22px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));border-bottom:6px solid var(--listwa);position:relative}
+.regal-gora{display:flex;justify-content:flex-end;align-items:flex-end;min-height:44px;position:relative}
+.czajka-regal{position:absolute;left:14px;bottom:-4px;width:74px;height:62px;z-index:2}
+.btn-przestaw{min-height:44px;padding:0 14px;border-radius:12px;border:2px dashed var(--obrys);font-weight:700;font-size:15px;margin-bottom:8px}
+.przestawianie .btn-przestaw{border-style:solid;background:var(--tusz);color:var(--sciana)}
+.regal{--rowh:calc(120px * var(--s));position:relative;background:var(--regal-tyl);border:8px solid var(--regal-rama);border-top-width:12px;border-bottom-width:0;border-radius:3px 3px 0 0;padding:8px 6px 0;box-shadow:inset 0 10px 18px -10px rgb(0 0 0 / .35)}
+.polka{display:flex;flex-wrap:wrap;column-gap:4px;row-gap:12px;align-items:flex-end;padding-bottom:12px;
+  background:repeating-linear-gradient(to bottom, transparent 0 var(--rowh), var(--polka-kant) var(--rowh) calc(var(--rowh) + 3px), var(--polka) calc(var(--rowh) + 3px) calc(var(--rowh) + 12px));
+  background-size:100% calc(var(--rowh) + 12px)}
+.polka + .polka{margin-top:8px}
+.slot{height:var(--rowh);display:flex;align-items:flex-end;position:relative}
+.notka-polki{flex:1 1 110px;height:var(--rowh);display:flex;align-items:flex-end;padding:0 4px 4px}
+.notka-polki span{display:block;background:var(--papier);color:var(--na-papierze);font-size:13px;line-height:1.3;padding:6px 8px;border-radius:2px;transform:rotate(-2deg);box-shadow:var(--cien);max-width:150px}
+.pudelko{--w:60px;--h:100px;width:calc(var(--w) * var(--s));height:calc(var(--h) * var(--s));min-width:44px;background:var(--kolor);color:var(--tekst);border-radius:3px 3px 1px 1px;position:relative;overflow:hidden;
+  box-shadow:inset -5px 0 0 rgb(0 0 0 / .16), inset 2px 0 0 rgb(255 255 255 / .18), 0 1px 0 rgb(0 0 0 / .3);
+  transition:transform var(--dur-sheet) var(--ease);transform-origin:50% 100%;display:block}
+.pud-wzor{position:absolute;left:0;right:0;top:0;height:20px;display:block}
+.pud-wzor svg{width:100%;height:100%}
+.pud-nazwa{position:absolute;left:0;right:5px;top:24px;bottom:5px;overflow:hidden;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:var(--f-display);font-weight:850;font-size:calc(var(--fs) * var(--s));font-stretch:var(--wd);line-height:1;letter-spacing:.01em;white-space:nowrap;z-index:2}
+.pudelko[aria-pressed="true"]{transform:translateY(-4px) rotate(-5deg)}
+.pudelko[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:5px;bottom:0;height:4px;background:var(--wolne)}
+.folia{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(115deg, transparent 0 28%, rgb(255 255 255 / .55) 30%, transparent 36% 58%, rgb(255 255 255 / .35) 61%, transparent 66%),
+    linear-gradient(rgb(235 240 238 / .45), rgb(235 240 238 / .45));}
+.folia::after{content:"";position:absolute;left:0;right:0;top:46%;height:10px;background:rgb(255 255 255 / .55);border-block:1px solid rgb(0 0 0 / .12)}
+.zawieszka{position:absolute;left:2px;top:calc(100% + 1px);z-index:3;background:var(--papier);color:var(--na-papierze);font-size:12px;font-weight:700;line-height:1;padding:3px 5px;border-radius:1px 1px 6px 6px;white-space:nowrap;box-shadow:var(--cien)}
+.przestawianie .pudelko{outline:2px dashed var(--tusz);outline-offset:-2px}
+.regal-notka{padding:12px 2px 16px;font-size:14px;color:var(--tusz-2);max-width:62ch;min-height:48px}
+.regal-notka b{color:var(--tusz)}
+
+.sala{background-color:var(--lino);background-image:repeating-conic-gradient(var(--lino) 0 25%, var(--lino-2) 0 50%), linear-gradient(var(--fuga) 1px, transparent 1px), linear-gradient(90deg, var(--fuga) 1px, transparent 1px);background-size:128px 128px, 64px 64px, 64px 64px;background-blend-mode:normal;
+  padding:20px max(12px, env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));min-height:60svh}
+.sala-gora{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:18px}
+.sala-tytul{font-family:var(--f-display);font-weight:800;font-stretch:110%;font-size:26px;line-height:1.1}
+.sala-licznik{font-size:15px;color:var(--tusz-2)}
+.sala-rozstaw{display:none}
+.podloga{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:22px 12px;list-style:none;margin:0;padding:0}
+.stolik-slot{position:relative}
+.sala{overflow-x:clip}
+.stolik-slot::before{content:"";position:absolute;inset:-26px -6px;background:var(--lampa);pointer-events:none}
+.stolik{position:relative;width:100%;display:grid;justify-items:center;padding:0;border-radius:10px;text-align:center;transform:rotate(var(--tilt,0deg))}
+.krzeslo{width:56px;height:30px;position:relative;display:block}
+.krzeslo-zajete{margin-bottom:-6px;z-index:2}
+.krzeslo-zajete::before{content:"";position:absolute;left:6px;right:6px;top:0;height:7px;border-radius:4px;background:var(--krzeslo)}
+.krzeslo-zajete svg{position:absolute;left:4px;top:2px;width:48px;height:32px}
+.blat{width:100%;background:var(--blat);border-radius:8px;box-shadow:inset 0 -4px 0 var(--blat-kant), var(--cien);padding:8px 8px 10px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px;align-items:center;position:relative;z-index:1}
+.wiz{grid-column:1 / -1;background:var(--papier);color:var(--na-papierze);border-radius:2px;padding:3px 6px 4px;box-shadow:0 1px 0 rgb(0 0 0 / .2), 0 3px 6px -3px rgb(0 0 0 / .4);display:grid;line-height:1.15;min-width:0;border-top:4px solid rgb(30 43 39 / .12)}
+.wiz b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wiz small{font-size:12px;color:var(--papier-tusz-2)}
+.mini-plansza{width:48px;height:48px;justify-self:start;border-radius:2px;background:repeating-conic-gradient(var(--sq-d) 0 25%, var(--sq-l) 0 50%) 0 0 / 25% 25%;box-shadow:0 0 0 2px var(--rama-planszy)}
+.zegarek{display:grid;justify-items:center;line-height:1}
+.zegarek-cialo{background:#2B302D;color:#F6F1E4;border-radius:6px 6px 4px 4px;padding:6px 7px 5px;font-family:var(--f-display);font-weight:800;font-stretch:90%;font-size:17px;position:relative}
+.zegarek-cialo::before,.zegarek-cialo::after{content:"";position:absolute;top:-5px;width:10px;height:5px;border-radius:2px 2px 0 0;background:#2B302D}
+.zegarek-cialo::before{left:6px;top:-3px;height:3px}
+.zegarek-cialo::after{right:6px}
+.krzeslo-wolne{width:58px;height:46px;margin-top:-4px;z-index:0}
+.krzeslo-wolne .siedzisko{position:absolute;left:6px;right:6px;top:4px;height:32px;border-radius:7px;background:var(--wolne);border:2px dashed var(--na-wolnym);display:grid;place-items:center}
+.krzeslo-wolne .siedzisko svg{width:24px;height:24px}
+.krzeslo-wolne .oparcie{position:absolute;left:8px;right:8px;bottom:0;height:7px;border-radius:4px;background:var(--wolne);border:2px solid var(--na-wolnym)}
+.stolik-podpis{display:grid;line-height:1.25;margin-top:4px;font-size:14px}
+.stolik-podpis b{font-size:14px}
+.stolik:active .siedzisko{transform:scale(.96)}
+.stolik[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.stolik.moj .krzeslo-wolne .siedzisko,.stolik.moj .krzeslo-wolne .oparcie{background:transparent}
+.zloz{margin-top:8px;width:100%}
+.pusto{grid-column:1 / -1;display:grid;justify-items:center;text-align:center;gap:10px;padding:24px 8px}
+.pusto svg{width:110px;height:92px}
+.pusto p{max-width:28ch}
+.miejsce-na-stolik{display:none}
+
+.dol-przypiety{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));background:linear-gradient(transparent, var(--lino) 30%)}
+
+@media (min-width:1024px){
+  .lobby.on{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+  .naglowek{padding:10px 28px;min-height:64px;border-bottom:1px solid var(--listwa)}
+  .sala-uklad{display:grid;grid-template-columns:420px minmax(0,1fr);min-height:0}
+  .sciana{--s:1.12;border-bottom:0;border-right:6px solid var(--listwa);padding:28px 24px 0;overflow:auto}
+  .sala{overflow:auto;padding:28px 36px 40px;min-height:0}
+  .sala-tytul{font-size:34px}
+  .sala-rozstaw{display:inline-flex}
+  .podloga{grid-template-columns:repeat(auto-fill, minmax(176px, 1fr));gap:34px 30px}
+  .miejsce-na-stolik{display:grid;place-items:center;align-content:center;gap:8px;min-height:200px;border:2px dashed var(--obrys);border-radius:10px;color:var(--tusz-2);font-weight:700;padding:12px;text-align:center}
+  .miejsce-na-stolik svg{width:40px;height:40px}
+  .dol-przypiety{display:none}
+}
+
+/* ============ SHEETS / DIALOGS ============ */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40}
+.scrim[hidden]{display:none}
+.arkusz{position:fixed;z-index:45;left:0;right:0;bottom:0;max-height:85svh;overflow:auto;background:var(--arkusz);color:var(--tusz);border-radius:20px 20px 0 0;padding:10px max(16px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));box-shadow:0 -10px 30px rgb(0 0 0 / .25)}
+.arkusz[hidden]{display:none}
+.uchwyt{width:36px;height:4px;border-radius:2px;background:var(--obrys);margin:0 auto 12px}
+.arkusz h2{font-family:var(--f-display);font-weight:800;font-stretch:110%;font-size:24px;line-height:1.15}
+.arkusz-opis{color:var(--tusz-2);font-size:15px;margin-top:4px}
+.wiz-duza{margin:16px 0 0;background:var(--papier);color:var(--na-papierze);border-radius:3px;padding:16px 14px 14px;position:relative;box-shadow:var(--cien);border-top:10px solid rgb(30 43 39 / .14)}
+.wiz-duza label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.wiz-duza input{width:100%;min-height:52px;font:inherit;font-size:22px;font-weight:700;color:var(--na-papierze);background:#fff;border:2px solid #6B7772;border-radius:8px;padding:0 64px 0 12px}
+.wiz-duza input[aria-invalid="true"]{border-color:#B3261E;box-shadow:inset 0 0 0 1px #B3261E}
+.licznik{position:absolute;right:26px;bottom:28px;font-size:14px;color:var(--papier-tusz-2);font-variant-numeric:tabular-nums}
+.blad{display:flex;gap:6px;align-items:flex-start;color:var(--danger);font-weight:700;font-size:15px;margin-top:10px;min-height:0}
+.blad:empty{display:none}
+.blad svg{width:20px;height:20px;flex:none;margin-top:1px}
+.pomoc{font-size:14px;color:var(--tusz-2);margin-top:8px}
+.akcje{display:grid;gap:10px;margin-top:18px}
+@media (min-width:1024px){
+  .arkusz-nick{left:auto;right:24px;bottom:auto;top:76px;width:400px;border-radius:14px;padding:18px 20px 20px;box-shadow:0 18px 40px rgb(0 0 0 / .3)}
+  .arkusz-nick::before{content:"";position:absolute;top:-8px;right:60px;width:16px;height:16px;background:var(--arkusz);transform:rotate(45deg)}
+  .arkusz-nick .uchwyt{display:none}
+  .arkusz-nick .akcje{grid-template-columns:1fr auto}
+  .scrim-lekki{background:rgb(20 28 25 / .18)}
+}
+
+/* ============ GAME ============ */
+.gra.on{display:grid;height:100dvh;overflow:hidden;
+  grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto auto auto;
+  grid-template-areas:"gora" "plansza" "tura" "ster" "zak";
+  background-color:var(--blat-gra);
+  background-image:repeating-linear-gradient(92deg, var(--sloje) 0 2px, transparent 2px 9px, var(--sloje) 9px 10px, transparent 10px 23px);
+  padding-top:env(safe-area-inset-top)}
+[data-theme="dark"] .gra.on{background-image:radial-gradient(ellipse 80% 55% at 50% 42%, rgb(255 206 140 / .16), transparent 70%), repeating-linear-gradient(92deg, var(--sloje) 0 2px, transparent 2px 9px)}
+.gra-gora{grid-area:gora;display:flex;align-items:center;gap:8px;padding:6px max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left))}
+.przeciwnik{flex:1;min-width:0;display:flex;justify-content:center}
+.wiz-gracza{background:var(--papier);color:var(--na-papierze);border-radius:2px;padding:4px 10px 5px;box-shadow:var(--cien);display:grid;line-height:1.2;min-width:0;max-width:100%;border-top:5px solid rgb(30 43 39 / .14)}
+.wiz-gracza b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wiz-gracza small{font-size:13px;color:var(--papier-tusz-2);display:flex;align-items:center;gap:5px}
+.wiz-gracza small svg{width:14px;height:14px}
+.wiz-gracza.rozlaczony small{color:#7A4B00;font-weight:700}
+.plansza-strefa{grid-area:plansza;container-type:size;display:grid;place-items:center;min-height:0;position:relative}
+.plansza{position:relative;width:min(100cqi,100cqb);aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none}
+.plansza > svg{width:100%;height:100%}
+.siatka{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+.siatka > [role="row"]{display:contents}
+.pole{outline:none}
+.pole:focus-visible{box-shadow:inset 0 0 0 2px #1E2B27, inset 0 0 0 4px #FFFFFF}
+.bierka{transition:transform var(--dur-move) var(--ease), opacity var(--dur-fast) ease-out}
+.bierka .wnetrze{transition:transform var(--dur-fast) ease-out}
+.bierka.wybrana .wnetrze{transform:translateY(-.06px)}
+.bierka.znika{opacity:0}
+.czajka-kibic{display:none}
+/* telefon w pionie: plansza dosunięta do „Twój ruch”, luz nad nią zajmuje przeciwnik siedzący po drugiej stronie stołu */
+.plansza-strefa{place-items:end center;overflow:hidden}
+.osoba-przeciwnik{position:absolute;left:50%;bottom:calc(min(100cqi, 100cqb) - 10px);transform:translateX(-50%);width:132px;height:88px}
+@media (orientation:portrait) and (max-width:767px) and (min-height:680px){
+  .tura{padding-top:12px;min-height:72px}
+  .tura-glowna{font-size:34px}
+  .akcja{min-height:74px}
+  .ster{padding-bottom:12px}
+  .tarcza-czas{font-size:28px}
+  .tarcza{padding:6px 6px 7px}
+}
+.laczenie{position:absolute;inset:0;background:var(--scrim);display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;gap:10px;align-content:center}
+.laczenie[hidden]{display:none}
+.laczenie svg{width:36px;height:36px;margin:auto;animation:obrot 1s linear infinite}
+@keyframes obrot{to{transform:rotate(360deg)}}
+
+.tura{grid-area:tura;padding:8px 16px 4px;display:grid;gap:2px;justify-items:center;text-align:center;min-height:64px;align-content:center}
+.tura-glowna{font-family:var(--f-display);font-weight:850;font-stretch:112%;font-size:30px;line-height:1.05;letter-spacing:-.01em}
+.tura.ich .tura-glowna{font-weight:600;font-stretch:96%;color:var(--tusz-2);font-size:24px}
+.tura-pomoc{font-size:14px;color:var(--tusz-2)}
+.baner{display:flex;align-items:center;gap:10px;background:var(--warn-tlo);color:var(--warn);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;text-align:left;line-height:1.3;width:100%;max-width:420px}
+.baner svg{width:22px;height:22px;flex:none}
+.oferta{display:grid;gap:8px;width:100%;max-width:420px;background:var(--papier);color:var(--na-papierze);border-radius:4px;padding:10px 12px;box-shadow:var(--cien);text-align:left}
+.oferta p{font-weight:700}
+.oferta div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.oferta .btn-drugi{color:var(--na-papierze);border-color:#6B7772}
+
+.ster{grid-area:ster;display:grid;grid-template-columns:68px minmax(0,1fr) 68px;gap:8px;align-items:center;padding:6px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left))}
+.akcja{min-height:64px;border-radius:14px;border:2px solid var(--obrys);display:grid;place-items:center;align-content:center;gap:2px;font-size:13px;font-weight:700;line-height:1.1;padding:4px}
+.akcja svg{width:22px;height:22px}
+.akcja-znak{font-family:var(--f-display);font-weight:800;font-size:24px;line-height:.9}
+.akcja-poddaj{color:var(--danger);border-color:currentColor}
+.akcja[aria-disabled="true"]{opacity:.5}
+
+.zegar{position:relative;background:#2B302D;border-radius:14px 14px 10px 10px;padding:7px 7px 7px;display:grid;grid-template-columns:1fr 1fr;gap:6px;box-shadow:0 2px 0 #151917, 0 10px 18px -10px rgb(0 0 0 / .6);margin-top:10px}
+.zegar-tempo{position:absolute;left:50%;top:-1px;transform:translate(-50%,-100%);font-size:12px;font-weight:700;color:var(--tusz-2);white-space:nowrap}
+.dzwignia{position:absolute;top:-6px;width:28%;height:6px;border-radius:3px 3px 0 0;background:#2B302D;transition:transform var(--dur-fast) ease-out;transform-origin:bottom}
+.dzwignia.l{left:11%}.dzwignia.p{right:11%}
+.dzwignia.wcisnieta{transform:scaleY(.35)}
+.dzwignia:not(.wcisnieta){top:-9px;height:9px}
+.tarcza{background:#EFE9DA;color:#1E2B27;border-radius:7px;padding:4px 6px 5px;display:grid;justify-items:center;line-height:1;min-width:0}
+.tarcza-kto{font-size:12px;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tarcza-czas{font-family:var(--f-display);font-weight:800;font-stretch:88%;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:.01em;display:flex;align-items:center;gap:3px}
+.tarcza-czas svg{width:14px;height:14px;display:none}
+.tarcza.aktywna{background:var(--akcent);color:var(--na-akcencie)}
+.tarcza.aktywna .ikona-ruch{display:block}
+.tarcza.malo{background:var(--danger);color:var(--na-danger)}
+.tarcza.malo .ikona-klepsydra{display:block}
+.tarcza.malo .ikona-ruch{display:none}
+
+.zak{grid-area:zak;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px max(16px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background:var(--papier) repeating-linear-gradient(transparent 0 15px, var(--linia-zeszytu) 15px 16px);color:var(--na-papierze);border-radius:14px 14px 0 0;box-shadow:0 -4px 12px -4px rgb(0 0 0 / .25);font-weight:700;width:100%;text-align:left}
+.zak .znaczek{background:var(--akcent);color:var(--na-akcencie);border-radius:99px;font-size:13px;padding:2px 9px}
+[data-theme="dark"] .zak .znaczek{background:#4A3B8C;color:#fff}
+.zak-strz{width:20px;height:20px}
+
+.zeszyt{position:fixed;z-index:45;left:0;right:0;bottom:0;height:74svh;display:flex;flex-direction:column;background:var(--papier);color:var(--na-papierze);border-radius:16px 16px 0 0;box-shadow:0 -12px 30px rgb(0 0 0 / .3);transform:translateY(105%);visibility:hidden;transition:transform var(--dur-sheet) var(--ease), visibility 0s var(--dur-sheet)}
+.zeszyt.otwarty{transform:none;visibility:visible;transition:transform var(--dur-sheet) var(--ease)}
+.zeszyt-gora{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 0 16px}
+.zeszyt h2{font-family:var(--f-display);font-weight:800;font-stretch:105%;font-size:20px}
+.zapis{flex:1;overflow:auto;padding:4px 16px 8px;background:repeating-linear-gradient(transparent 0 27px, var(--linia-zeszytu) 27px 28px);background-attachment:local;line-height:28px}
+.zapis ol{margin:0;padding:0;list-style:none;font-variant-numeric:tabular-nums}
+.zapis li{display:grid;grid-template-columns:2.2em 1fr 1fr;font-size:16px}
+.zapis li span:first-child{color:var(--papier-tusz-2)}
+.zapis li.ostatni span:last-child{font-weight:700;text-decoration:underline;text-decoration-thickness:2px}
+.czat{border-top:2px solid rgb(30 43 39 / .15);padding:8px 16px calc(10px + env(safe-area-inset-bottom));display:grid;gap:6px}
+.czat h3{font-size:15px}
+.czat p{font-size:15px;line-height:1.35}
+.czat p b{margin-right:4px}
+.czat form{display:flex;gap:8px}
+.czat input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;border:2px solid #6B7772;border-radius:10px;padding:0 10px;background:#fff;color:#1E2B27}
+.czat .ikona{background:#4A3B8C;color:#fff}
+
+.ja{display:none}
+.wynik{position:fixed;z-index:45;left:0;right:0;bottom:0;background:var(--arkusz);border-radius:20px 20px 0 0;padding:12px max(16px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));box-shadow:0 -10px 30px rgb(0 0 0 / .3);display:grid;gap:4px}
+.wynik[hidden]{display:none}
+.wynik-gora{display:flex;align-items:center;gap:12px}
+.wynik-gora svg{width:76px;height:64px;flex:none}
+.wynik h2{font-family:var(--f-display);font-weight:900;font-stretch:118%;font-size:40px;line-height:1}
+.wynik p{color:var(--tusz-2)}
+.dialog{position:fixed;z-index:55;left:12px;right:12px;top:50%;transform:translateY(-50%);max-width:400px;margin:auto;background:var(--arkusz);border-radius:16px;padding:18px;box-shadow:0 20px 50px rgb(0 0 0 / .4)}
+.dialog[hidden]{display:none}
+.dialog h2{font-family:var(--f-display);font-weight:800;font-stretch:108%;font-size:22px}
+.dialog p{margin-top:6px;color:var(--tusz-2)}
+.dialog .akcje{grid-template-columns:1fr}
+.toast{position:fixed;z-index:60;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);background:var(--tusz);color:var(--lino);border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px;max-width:90vw;text-align:center}
+.toast[hidden]{display:none}
+
+@media (orientation:landscape) and (max-height:500px){
+  .gra.on{grid-template-columns:min(100dvh, 58vw) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;
+    grid-template-areas:"plansza gora" "plansza tura" "plansza ster" "plansza ." "plansza zak";padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+  .plansza-strefa{place-items:center}
+  .osoba-przeciwnik{display:none}
+  .tura{min-height:0;padding-top:2px}
+  .tura-glowna{font-size:24px}
+  .zak{border-radius:14px 0 0 0}
+}
+@media (min-width:1024px){
+  .gra.on{grid-template-columns:minmax(260px,300px) minmax(0,1fr) minmax(280px,320px);grid-template-rows:auto auto auto minmax(0,1fr) auto;
+    grid-template-areas:"zeszyt plansza gora" "zeszyt plansza tura" "zeszyt plansza ster" "zeszyt plansza ." "zeszyt plansza ja";gap:18px 28px;padding:24px 28px}
+  .plansza-strefa{place-items:center;overflow:visible}
+  .osoba-przeciwnik{display:none}
+  .plansza{width:min(calc(100cqi - 24px), calc(100cqb - 24px));box-shadow:0 0 0 12px var(--rama-planszy), 0 24px 40px -12px rgb(0 0 0 / .5)}
+  .czajka-kibic{display:block;position:absolute;right:calc(50% - min(50cqi, 50cqb) - 6px);bottom:calc(50% + min(50cqi, 50cqb) - 6px);width:86px;height:72px}
+  .gra-gora{padding:0}
+  .przeciwnik{justify-content:stretch}
+  .przeciwnik .wiz-gracza{width:100%}
+  .tura{justify-items:start;text-align:left;padding:0}
+  .tura-glowna{font-size:40px}
+  .ster{grid-template-columns:1fr 1fr;padding:0;gap:12px}
+  .ster .zegar{grid-column:1 / -1;grid-row:1}
+  .tarcza-czas{font-size:40px}
+  .zak{display:none}
+  .zeszyt{grid-area:zeszyt;position:static;height:auto;min-height:0;transform:none;visibility:visible;border-radius:4px;box-shadow:var(--cien)}
+  .zeszyt .zamknij{display:none}
+  .ja{display:flex;grid-area:ja;justify-content:space-between;align-items:flex-end;gap:12px}
+  .ja .wiz-gracza{flex:1}
+  .wynik{position:absolute;left:50%;top:50%;bottom:auto;right:auto;transform:translate(-50%,-50%);width:380px;border-radius:16px}
+  .wynik-host{position:relative}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0ms!important;animation-duration:0ms!important;animation-iteration-count:1!important}
+  html{scroll-behavior:auto}
+  .laczenie svg{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="opal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#245E4E"/><stop offset=".55" stop-color="#2D3F55"/><stop offset="1" stop-color="#55347A"/>
+    </linearGradient>
+    <radialGradient id="gB" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EDE3CC"/></radialGradient>
+    <radialGradient id="gC" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#3A3146"/><stop offset="1" stop-color="#1F1A26"/></radialGradient>
+  </defs>
+  <!-- Czajka: profil, czub zawinięty do tyłu, opalizujący grzbiet -->
+  <symbol id="czajka" viewBox="0 0 100 84">
+    <path d="M47 68 L45 82 M45 82 L40 83 M45 82 L49 83.5 M55 68 L57 82 M57 82 L52 83 M57 82 L61 83.5" stroke="#C98482" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M28 40 C27 33 34 30 42 31 C58 31 74 38 86 49 L97 54 C88 57 80 57 73 59 C62 67 45 70 36 64 C29 59 28 49 28 40 Z" fill="#FFFFFF" stroke="#1E2B27" stroke-width="1.2"/>
+    <path d="M40 32 C56 30 74 37 86 49 L97 54 C86 54 76 52 66 52 C54 52 44 47 38 41 Z" fill="url(#opal)"/>
+    <path d="M86 49 L97 54 C93 55 89 55.5 85 55.5 Z" fill="#1E2B27"/>
+    <path d="M52 40 C60 41 68 44 74 48" stroke="#7FB7A3" stroke-width="1.2" fill="none" opacity=".7"/>
+    <path d="M26 33 C27 40 34 44 42 42 L42 31 C35 30 29 30 26 33 Z" fill="#1E2B27"/>
+    <circle cx="31" cy="23" r="10" fill="#FFFFFF" stroke="#1E2B27" stroke-width="1.2"/>
+    <path d="M21 22 C21 15 27 12.5 33 13 C38 13.5 41.5 17 41.5 21.5 C37 19 27 19.5 21 22 Z" fill="#1E2B27"/>
+    <path d="M24 26 C27 28 31 28.5 34 27.5" stroke="#1E2B27" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M36 14 C42 4 53 0.5 63 3.5" stroke="#1E2B27" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M35 15.5 C40 8 47 5.5 54 6.5" stroke="#1E2B27" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M21.6 23 L12.5 25 L21.8 26.2 Z" fill="#1E2B27"/>
+    <circle cx="27" cy="22.4" r="1.9" fill="#1E2B27"/><circle cx="26.4" cy="21.8" r=".6" fill="#fff"/>
+  </symbol>
+  <!-- osoba przy stoliku, widziana z góry (głowa = włosy, z przodu nos/czoło) -->
+  <symbol id="osoba" viewBox="0 0 48 32">
+    <path d="M6 22 C6 13 14 9 24 9 C34 9 42 13 42 22 C42 26 36 28 24 28 C12 28 6 26 6 22 Z" style="fill:var(--sweter)" stroke="rgb(0 0 0 / .35)" stroke-width="1"/>
+    <path d="M10 22 C12 19 16 18 18 21 M38 22 C36 19 32 18 30 21" stroke="rgb(0 0 0 / .25)" stroke-width="1.4" fill="none"/>
+    <ellipse cx="24" cy="21.5" rx="4.2" ry="2.4" fill="#D9AE8A"/>
+    <circle cx="24" cy="15" r="7.4" style="fill:var(--wlosy)" stroke="rgb(0 0 0 / .3)" stroke-width="1"/>
+  </symbol>
+  <symbol id="pion-b" viewBox="-1 -1 2 2"><circle r=".9" fill="url(#gB)" stroke="#1E2B27" stroke-width=".12"/><circle r=".55" fill="none" stroke="#A89670" stroke-width=".1"/></symbol>
+  <symbol id="pion-c" viewBox="-1 -1 2 2"><circle r=".9" fill="url(#gC)" stroke="#1E2B27" stroke-width=".12"/><circle r=".55" fill="none" stroke="#6A5C7C" stroke-width=".1"/></symbol>
+  <symbol id="pion-l" viewBox="-1 -1 2 2"><circle r=".9" fill="#F6F0E1"/><path d="M0 -.9 A.9 .9 0 0 1 0 .9 Z" fill="#1F1A26"/><circle r=".9" fill="none" stroke="#1E2B27" stroke-width=".12"/></symbol>
+  <symbol id="i-olowek" viewBox="0 0 24 24"><path d="M4 20l4.2-1 10-10-3.2-3.2-10 10L4 20zM14 4.8l3.2 3.2 1.6-1.6a1.4 1.4 0 0 0 0-2l-1.2-1.2a1.4 1.4 0 0 0-2 0L14 4.8z" fill="currentColor"/></symbol>
+  <symbol id="i-wstecz" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-flaga" viewBox="0 0 24 24"><path d="M6 21V4m0 1h10l-2 3.5L16 12H6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-klepsydra" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-ruch" viewBox="0 0 24 24"><path d="M8 5l10 7-10 7z" fill="currentColor"/></symbol>
+  <symbol id="i-siec" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M3 3l18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-blad" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-wyslij" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-zamknij" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-gora" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-lacz" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<details class="makieta" id="makieta"><summary>makieta</summary><div>
+  <label>Ekran <select id="mEkran"><option value="lobby">lobby</option><option value="nick">nick</option><option value="game">partia</option></select></label>
+  <label>Motyw <select id="mMotyw"><option value="light">jasny</option><option value="dark">ciemny</option></select></label>
+  <label>Stan <select id="mStan"></select></label>
+</div></details>
+
+<!-- ============ LOBBY ============ -->
+<div class="ekran lobby" id="lobby">
+  <header class="naglowek">
+    <a class="marka" href="?screen=lobby" aria-label="Partyjka, strona główna"><svg aria-hidden="true"><use href="#czajka"/></svg><span class="marka-slowo">Partyjka</span></a>
+    <button class="wiz-moja" id="btnNick" aria-haspopup="dialog" aria-label="Twój nick: Gość-7305. Zmień nick">
+      <span class="wiz-tekst"><small>Siedzisz jako</small><b id="mojNick">Gość-7305</b></span>
+      <svg aria-hidden="true"><use href="#i-olowek"/></svg>
+    </button>
+  </header>
+  <main class="sala-uklad">
+    <section class="sciana" id="sciana" aria-labelledby="regalTytul">
+      <h1 id="regalTytul" class="sr">Gry na regale</h1>
+      <div class="regal-gora">
+        <svg class="czajka-regal" aria-hidden="true"><use href="#czajka"/></svg>
+        <button class="btn-przestaw" id="btnPrzestaw" aria-pressed="false">Przestaw pudełka</button>
+      </div>
+      <div class="regal" id="regal">
+        <div class="polka" id="polkaGorna" role="list" aria-label="Górna półka, ulubione"></div>
+        <div class="polka" id="polkaReszta" role="list" aria-label="Pozostałe gry"></div>
+      </div>
+      <p class="regal-notka" id="regalNotka" aria-live="polite"></p>
+    </section>
+    <section class="sala" id="sala" aria-labelledby="salaTytul">
+      <div class="sala-gora">
+        <div>
+          <h2 class="sala-tytul" id="salaTytul">Sala warcabowa</h2>
+          <p class="sala-licznik" id="salaLicznik"></p>
+        </div>
+        <button class="btn btn-glowny sala-rozstaw" id="btnRozstawDesk">Rozstaw stolik</button>
+      </div>
+      <div class="podloga" id="podloga" role="list" aria-label="Stoliki czekające na drugą osobę"></div>
+    </section>
+  </main>
+  <div class="dol-przypiety" id="dolPrzypiety"><button class="btn btn-glowny btn-lg" id="btnRozstaw">Rozstaw stolik</button></div>
+
+  <div class="scrim" id="scrimNick" hidden></div>
+  <div class="arkusz arkusz-nick" id="arkuszNick" role="dialog" aria-modal="true" aria-labelledby="nickTytul" hidden>
+    <div class="uchwyt" aria-hidden="true"></div>
+    <h2 id="nickTytul">Twoja wizytówka</h2>
+    <p class="arkusz-opis">Ten nick zobaczą wszyscy przy stoliku. Ktoś inny może mieć taki sam.</p>
+    <form id="nickForm" novalidate>
+      <div class="wiz-duza">
+        <label for="nickPole">Nick</label>
+        <input id="nickPole" name="nick" autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="nickBlad nickPomoc nickLicznik">
+        <span class="licznik" id="nickLicznik" aria-live="off"></span>
+      </div>
+      <p class="blad" id="nickBlad" role="alert"></p>
+      <p class="pomoc" id="nickPomoc">Litery (także ą, ę, ż), cyfry, _ i -. Od 3 do 20 znaków, bez spacji.</p>
+      <div class="akcje">
+        <button class="btn btn-glowny btn-lg" type="submit">Zapisz nick</button>
+        <button class="btn btn-drugi" type="button" id="nickAnuluj">Anuluj</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ GAME ============ -->
+<div class="ekran gra" id="gra">
+  <header class="gra-gora">
+    <button class="ikona" id="btnWyjdz" aria-label="Opuść stół"><svg aria-hidden="true"><use href="#i-wstecz"/></svg></button>
+    <div class="przeciwnik">
+      <div class="wiz-gracza" id="wizPrzeciwnik">
+        <b>żurawina</b>
+        <small id="statusPrzeciwnik"><svg aria-hidden="true"><use href="#pion-c"/></svg>gra czarnymi, zbite: 4</small>
+      </div>
+    </div>
+    <button class="ikona" aria-label="Menu gry"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </header>
+
+  <div class="plansza-strefa wynik-host">
+    <svg class="czajka-kibic" aria-hidden="true"><use href="#czajka"/></svg>
+    <svg class="osoba-przeciwnik" viewBox="0 0 48 32" aria-hidden="true" style="--sweter:#2C4FA3;--wlosy:#3A2A1E"><use href="#osoba"/></svg>
+    <div class="plansza" id="plansza">
+      <svg id="bsvg" viewBox="0 0 8 8" aria-hidden="true">
+        <g id="lPola"></g><g id="lOstatni"></g><g id="lMusi"></g><g id="lPodp"></g><g id="lBierki"></g>
+      </svg>
+      <div class="siatka" id="siatka" role="grid" aria-label="Plansza, grasz białymi"></div>
+      <div class="laczenie" id="laczenie" hidden><svg aria-hidden="true"><use href="#i-lacz"/></svg><span>Ponowne łączenie…</span></div>
+    </div>
+    <div class="wynik" id="wynik" role="dialog" aria-labelledby="wynikTytul" hidden>
+      <div class="wynik-gora"><svg aria-hidden="true"><use href="#czajka"/></svg><div><h2 id="wynikTytul">Wygrana</h2><p id="wynikPowod">Przeciwnik nie ma już ruchu.</p></div></div>
+      <div class="akcje">
+        <button class="btn btn-glowny btn-lg">Rewanż</button>
+        <button class="btn btn-drugi" onclick="location.search='?screen=lobby'">Wróć do sali</button>
+        <button class="btn" id="btnObejrzyj">Obejrzyj planszę</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tura" id="tura" aria-live="polite"></div>
+
+  <div class="ster">
+    <button class="akcja akcja-remis" id="btnRemis"><span class="akcja-znak" aria-hidden="true">½</span><span>Remis?</span></button>
+    <div class="zegar" role="group" aria-label="Zegar szachowy, tempo 5 minut plus 3 sekundy">
+      <span class="zegar-tempo" aria-hidden="true">5 + 3</span>
+      <span class="dzwignia l" id="dzL" aria-hidden="true"></span><span class="dzwignia p" id="dzP" aria-hidden="true"></span>
+      <div class="tarcza" id="tarczaB" role="timer" aria-label="Czas: żurawina"><span class="tarcza-kto">żurawina</span><span class="tarcza-czas"><svg class="ikona-ruch" aria-hidden="true"><use href="#i-ruch"/></svg><svg class="ikona-klepsydra" aria-hidden="true"><use href="#i-klepsydra"/></svg><span id="czasB">3:41</span></span></div>
+      <div class="tarcza" id="tarczaW" role="timer" aria-label="Twój czas"><span class="tarcza-kto">ty</span><span class="tarcza-czas"><svg class="ikona-ruch" aria-hidden="true"><use href="#i-ruch"/></svg><svg class="ikona-klepsydra" aria-hidden="true"><use href="#i-klepsydra"/></svg><span id="czasW">2:57</span></span></div>
+    </div>
+    <button class="akcja akcja-poddaj" id="btnPoddaj"><svg aria-hidden="true"><use href="#i-flaga"/></svg><span>Poddaj</span></button>
+  </div>
+
+  <div class="ja">
+    <div class="wiz-gracza"><b>Gość-7305 (ty)</b><small><svg aria-hidden="true"><use href="#pion-b"/></svg>grasz białymi, zbite: 3</small></div>
+  </div>
+
+  <button class="zak" id="btnZeszyt" aria-controls="zeszyt" aria-expanded="false">
+    <span>Zapis partii i czat</span>
+    <span style="display:flex;align-items:center;gap:8px"><span class="znaczek">1 nowa</span><svg class="zak-strz" aria-hidden="true"><use href="#i-gora"/></svg></span>
+  </button>
+
+  <aside class="zeszyt" id="zeszyt" aria-label="Zapis partii i czat">
+    <div class="zeszyt-gora"><h2>Zapis partii</h2><button class="ikona zamknij" id="btnZeszytZamknij" aria-label="Zamknij zapis i czat"><svg aria-hidden="true"><use href="#i-zamknij"/></svg></button></div>
+    <div class="zapis"><ol id="listaRuchow"></ol></div>
+    <div class="czat">
+      <h3>Czat</h3>
+      <p><b>żurawina</b>Powodzenia! Gram w tramwaju, więc czasem zwolnię.</p>
+      <p><b>ty</b>Nawzajem. Spokojnie, zegar i tak tyka.</p>
+      <form onsubmit="return false"><label for="czatPole" class="sr">Wiadomość</label><input id="czatPole" placeholder="Napisz przy stoliku…" enterkeyhint="send"><button class="ikona" aria-label="Wyślij"><svg aria-hidden="true"><use href="#i-wyslij"/></svg></button></form>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrimGra" hidden></div>
+  <div class="dialog" id="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialogTytul" aria-describedby="dialogTresc" hidden>
+    <h2 id="dialogTytul"></h2><p id="dialogTresc"></p>
+    <div class="akcje"><button class="btn btn-niebezp" id="dialogTak"></button><button class="btn btn-drugi" id="dialogNie"></button></div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</div>
+
+<script>
+(() => {
+const P = new URLSearchParams(location.search);
+const ekran = P.get('screen') || 'lobby';
+const motyw = P.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const stan = P.get('state') || '';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+document.documentElement.dataset.theme = motyw;
+document.querySelector('meta[name=theme-color]').content = motyw === 'dark' ? '#17201D' : '#D7DDD5';
+if (P.get('chrome') === '0') document.body.classList.add('bez-chrome');
+
+/* ---- mock chrome ---- */
+const STANY = { lobby: [['', 'stoliki czekają'], ['twoj', 'twój stolik czeka'], ['pusto', 'pusta sala'], ['przestaw', 'przestawianie']],
+  nick: [['', 'błąd: spacja'], ['ok', 'poprawny'], ['zablokowany', 'nick zablokowany']],
+  game: [['', 'twój ruch, zaznaczenie'], ['bicie', 'musisz bić'], ['przeciwnik', 'przeciwnik rozłączony'], ['remis', 'propozycja remisu'], ['malo', 'mało czasu'], ['laczenie', 'ponowne łączenie'], ['koniec', 'koniec partii']] };
+const mE = $('#mEkran'), mM = $('#mMotyw'), mS = $('#mStan');
+mE.value = ekran; mM.value = motyw;
+mS.innerHTML = STANY[ekran].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+mS.value = stan;
+const go = () => { const q = new URLSearchParams({ screen: mE.value, theme: mM.value }); if (mS.value && mE.value === ekran) q.set('state', mS.value); location.search = q; };
+[mE, mM, mS].forEach(el => el.addEventListener('change', go));
+
+/* ================= LOBBY ================= */
+const GRY = [
+  { id: 'warcaby', nazwa: 'Warcaby', ok: true, w: 64, h: 116, fs: 18, wd: '72%', kolor: '#2F5D4E', tekst: '#F4EEDC', wzor: 'szach', jest: 'są' },
+  { id: 'szachy', nazwa: 'Szachy', w: 72, h: 100, fs: 18, wd: '78%', kolor: '#E2D3B0', tekst: '#2A2118', wzor: 'kon', jest: 'są' },
+  { id: 'chinczyk', nazwa: 'Chińczyk', w: 54, h: 116, fs: 17, wd: '66%', kolor: '#2C4FA3', tekst: '#FFFFFF', wzor: 'kropki', jest: 'jest' },
+  { id: 'tysiac', nazwa: 'Tysiąc', w: 46, h: 80, fs: 14, wd: '60%', kolor: '#7A2340', tekst: '#FBEFF2', wzor: 'kolory', jest: 'jest' },
+  { id: 'makao', nazwa: 'Makao', w: 46, h: 80, fs: 14, wd: '64%', kolor: '#F0B429', tekst: '#1E2B27', wzor: 'karta', jest: 'jest' },
+  { id: 'kosci', nazwa: 'Kości', w: 52, h: 72, fs: 14, wd: '56%', kolor: '#ECE6D9', tekst: '#1E2B27', wzor: 'oczka', jest: 'są' },
+  { id: 'mlynek', nazwa: 'Młynek', w: 56, h: 108, fs: 17, wd: '70%', kolor: '#3B3355', tekst: '#EFEAFB', wzor: 'mlyn', jest: 'jest' },
+];
+const WZORY = {
+  szach: '<svg viewBox="0 0 8 2" preserveAspectRatio="none"><rect width="8" height="2" fill="#EAE0C8"/><path d="M0 0h1v1H0zM2 0h1v1H2zM4 0h1v1H4zM6 0h1v1H6zM1 1h1v1H1zM3 1h1v1H3zM5 1h1v1H5zM7 1h1v1H7z" fill="#1E2B27"/></svg>',
+  kon: '<svg viewBox="0 0 24 22"><path d="M8 19h9l-1-6c2-1 2-4 0-6l-2-3-1 2-3 1-2 4 3-1-3 5z" fill="#2A2118"/></svg>',
+  kropki: '<svg viewBox="0 0 24 22"><circle cx="7" cy="7" r="3" fill="#F0B429"/><circle cx="17" cy="7" r="3" fill="#D64545"/><circle cx="7" cy="16" r="3" fill="#4CB07A"/><circle cx="17" cy="16" r="3" fill="#fff"/></svg>',
+  kolory: '<svg viewBox="0 0 24 22"><path d="M12 5c-3-4-8 0-4 4l4 4 4-4c4-4-1-8-4-4z" fill="#FBEFF2"/><path d="M12 13l-2 5h4z" fill="#FBEFF2"/></svg>',
+  karta: '<svg viewBox="0 0 24 22"><rect x="7" y="3" width="11" height="16" rx="2" fill="#fff" stroke="#1E2B27" stroke-width="1.5"/><text x="12.5" y="15" font-size="9" font-weight="800" text-anchor="middle" fill="#1E2B27" font-family="Anybody, sans-serif">7</text></svg>',
+  oczka: '<svg viewBox="0 0 24 22"><rect x="5" y="2" width="14" height="14" rx="3" fill="#fff" stroke="#1E2B27" stroke-width="1.5"/><circle cx="9" cy="6" r="1.4" fill="#1E2B27"/><circle cx="12" cy="9" r="1.4" fill="#1E2B27"/><circle cx="15" cy="12" r="1.4" fill="#1E2B27"/></svg>',
+  mlyn: '<svg viewBox="0 0 24 22"><g fill="none" stroke="#EFEAFB" stroke-width="1.4"><rect x="4" y="2" width="16" height="16"/><rect x="8" y="6" width="8" height="8"/><path d="M12 2v4M12 14v4M4 10h4M16 10h4"/></g></svg>',
+};
+let ulubione = ['warcaby', 'makao'];
+let przestawianie = stan === 'przestaw';
+const STOLY = [
+  { nick: 'żurawina', tempo: '5+3', tempoD: '5 minut plus 3 sekundy', kolor: 'b', czeka: 'czeka od 2 min', sweter: '#2C4FA3', wlosy: '#3A2A1E', tilt: '-1.5deg' },
+  { nick: 'marchewa_77', tempo: '3+2', tempoD: '3 minuty plus 2 sekundy', kolor: 'l', czeka: 'czeka od minuty', sweter: '#7A2340', wlosy: '#C98A3C', tilt: '1.2deg' },
+  { nick: 'Pestka-03', tempo: '10+5', tempoD: '10 minut plus 5 sekund', kolor: 'c', czeka: 'czeka od 5 min', sweter: '#2F5D4E', wlosy: '#1A1A1A', tilt: '.6deg' },
+  { nick: 'Bombel', tempo: '5+3', tempoD: '5 minut plus 3 sekundy', kolor: 'b', czeka: 'czeka od chwili', sweter: '#B7792A', wlosy: '#6B4A2B', tilt: '-.8deg' },
+  { nick: 'Kropka_Z', tempo: '3+2', tempoD: '3 minuty plus 2 sekundy', kolor: 'c', czeka: 'czeka od 3 min', sweter: '#5B4A8C', wlosy: '#D9C7A0', tilt: '1.6deg' },
+];
+const KOLOR = { b: ['białymi', 'pion-b', 'zagrasz białymi'], c: ['czarnymi', 'pion-c', 'zagrasz czarnymi'], l: ['kolorem z losowania', 'pion-l', 'kolor losowy'] };
+
+function pudelkoHTML(g) {
+  const ul = ulubione.includes(g.id);
+  const label = g.ok
+    ? `${g.nazwa}, ${STOLY.length} stolików czeka. ${przestawianie ? (ul ? 'Odstaw na dolną półkę' : 'Przenieś na górną półkę') : 'Otwórz salę'}`
+    : `${g.nazwa}, wkrótce. ${przestawianie ? (ul ? 'Odstaw na dolną półkę' : 'Przenieś na górną półkę') : ''}`;
+  return `<div class="slot" role="listitem" data-id="${g.id}">
+    <button class="pudelko" data-id="${g.id}" ${g.ok && !przestawianie ? 'aria-pressed="true"' : ''} aria-label="${label.trim()}"
+      style="--w:${g.w}px;--h:${g.h}px;--fs:${g.fs}px;--wd:${g.wd};--kolor:${g.kolor};--tekst:${g.tekst}">
+      <span class="pud-wzor" aria-hidden="true">${WZORY[g.wzor]}</span>
+      <span class="pud-nazwa" aria-hidden="true">${g.nazwa}</span>
+      ${g.ok ? '' : '<span class="folia" aria-hidden="true"></span>'}
+    </button>
+    ${g.ok ? `<span class="zawieszka" aria-hidden="true">${STOLY.length} czeka</span>` : ''}
+  </div>`;
+}
+function renderRegal() {
+  const gorna = ulubione.map(id => GRY.find(g => g.id === id));
+  const reszta = GRY.filter(g => !ulubione.includes(g.id));
+  const notka = gorna.length === 0
+    ? '<div class="notka-polki" aria-hidden="true"><span>Pusta półka. Postaw tu gry, w które grasz najczęściej.</span></div>'
+    : '';
+  $('#polkaGorna').innerHTML = gorna.map(pudelkoHTML).join('') + notka;
+  $('#polkaReszta').innerHTML = reszta.map(pudelkoHTML).join('');
+  const folia = GRY.filter(g => !g.ok).map(g => g.nazwa.toLowerCase());
+  const lista = folia.slice(0, -1).join(', ') + ' i ' + folia.at(-1);
+  $('#regalNotka').innerHTML = przestawianie
+    ? '<b>Przestawiasz pudełka.</b> Stuknij pudełko, żeby przenieść je na górną półkę albo z powrotem. Na komputerze możesz je też przeciągnąć.'
+    : `Warcaby są rozpakowane, stuknij pudełko i wejdź do sali. Górna półka to twoje ulubione. W folii czekają jeszcze: ${lista}.`;
+  $('#sciana').classList.toggle('przestawianie', przestawianie);
+  const bp = $('#btnPrzestaw');
+  bp.textContent = przestawianie ? 'Gotowe' : 'Przestaw pudełka';
+  bp.setAttribute('aria-pressed', String(przestawianie));
+}
+function flip(fn) {
+  const before = new Map([...document.querySelectorAll('.slot')].map(s => [s.dataset.id, s.getBoundingClientRect()]));
+  fn();
+  if (RM) return;
+  document.querySelectorAll('.slot').forEach(s => {
+    const a = before.get(s.dataset.id); if (!a) return;
+    const b = s.getBoundingClientRect();
+    const dx = a.left - b.left, dy = a.top - b.top;
+    if (dx || dy) s.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  });
+}
+function renderSala() {
+  const pod = $('#podloga');
+  const twoj = stan === 'twoj';
+  if (stan === 'pusto') {
+    $('#salaLicznik').textContent = 'Nikt jeszcze nie siedzi.';
+    pod.innerHTML = `<div class="pusto" role="listitem"><svg aria-hidden="true"><use href="#czajka"/></svg>
+      <p><b>Pusta sala.</b> Rozstaw stolik, a ktoś zaraz się dosiądzie.</p>
+      <button class="btn btn-glowny">Rozstaw stolik</button></div>`;
+    return;
+  }
+  $('#salaLicznik').textContent = twoj ? 'Czekasz przy swoim stoliku. Do innych dosiądziesz się, gdy go złożysz.' : `${STOLY.length} stolików czeka na drugą osobę. Stuknij wolne krzesło.`;
+  let html = '';
+  if (twoj) {
+    html += `<div class="stolik-slot" role="listitem" style="--tilt:0deg">
+      <div class="stolik moj">
+        <span class="krzeslo krzeslo-zajete" aria-hidden="true"><svg style="--sweter:#4A3B8C;--wlosy:#2B1D14"><use href="#osoba"/></svg></span>
+        <span class="blat"><span class="wiz"><b>Gość-7305 (ty)</b><small>czekasz od 40 s</small></span><span class="mini-plansza"></span><span class="zegarek"><span class="zegarek-cialo">5+3</span></span></span>
+        <span class="krzeslo krzeslo-wolne" aria-hidden="true"><span class="siedzisko"><svg><use href="#pion-l"/></svg></span><span class="oparcie"></span></span>
+        <span class="stolik-podpis"><b>Twój stolik</b><span>czekasz na drugą osobę</span></span>
+      </div>
+      <button class="btn btn-drugi zloz">Złóż stolik</button>
+    </div>`;
+  }
+  html += STOLY.map(s => {
+    const [kt, ks, kp] = KOLOR[s.kolor];
+    const dis = twoj ? 'aria-disabled="true"' : '';
+    return `<div class="stolik-slot" role="listitem">
+      <button class="stolik" style="--tilt:${s.tilt}" ${dis} data-nick="${s.nick}" aria-label="Dosiądź się do ${s.nick}. Tempo ${s.tempoD}. Zagrasz ${kt}. ${s.czeka}.">
+        <span class="krzeslo krzeslo-zajete" aria-hidden="true"><svg style="--sweter:${s.sweter};--wlosy:${s.wlosy}"><use href="#osoba"/></svg></span>
+        <span class="blat" aria-hidden="true"><span class="wiz"><b>${s.nick}</b><small>${s.czeka}</small></span><span class="mini-plansza"></span><span class="zegarek"><span class="zegarek-cialo">${s.tempo}</span></span></span>
+        <span class="krzeslo krzeslo-wolne" aria-hidden="true"><span class="siedzisko"><svg><use href="#${ks}"/></svg></span><span class="oparcie"></span></span>
+        <span class="stolik-podpis" aria-hidden="true"><b>Wolne krzesło</b><span>${kp}</span></span>
+      </button>
+    </div>`;
+  }).join('');
+  if (!twoj) html += `<div role="listitem" style="display:contents"><button class="miejsce-na-stolik"><svg aria-hidden="true"><use href="#i-plus"/></svg>Tu zmieści się twój stolik</button></div>`;
+  pod.innerHTML = html;
+  if (twoj) { $('#btnRozstaw').textContent = 'Złóż stolik'; $('#btnRozstaw').className = 'btn btn-drugi btn-lg'; $('#dolPrzypiety').style.background = 'var(--lino)'; $('#btnRozstawDesk').hidden = true; }
+}
+function initLobby() {
+  $('#lobby').classList.add('on');
+  renderRegal(); renderSala();
+  $('#regal').addEventListener('click', e => {
+    const b = e.target.closest('.pudelko'); if (!b) return;
+    const g = GRY.find(x => x.id === b.dataset.id);
+    if (przestawianie) {
+      flip(() => { ulubione = ulubione.includes(g.id) ? ulubione.filter(i => i !== g.id) : [...ulubione, g.id]; renderRegal(); });
+      $('#regalNotka').textContent = ulubione.includes(g.id) ? `${g.nazwa}: na górnej półce.` : `${g.nazwa}: z powrotem na dole.`;
+      requestAnimationFrame(() => document.querySelector(`.pudelko[data-id="${g.id}"]`)?.focus());
+      return;
+    }
+    if (g.ok) $('#sala').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+    else $('#regalNotka').innerHTML = `<b>${g.nazwa} ${g.jest} jeszcze w folii.</b> Rozpakujemy wkrótce. Na razie gramy w warcaby.`;
+  });
+  $('#btnPrzestaw').addEventListener('click', () => { przestawianie = !przestawianie; renderRegal(); });
+  $('#podloga').addEventListener('click', e => {
+    const t = e.target.closest('button.stolik'); if (!t || t.getAttribute('aria-disabled') === 'true') return;
+    location.search = `?screen=game&theme=${motyw}`;
+  });
+  $('#btnNick').addEventListener('click', () => otworzNick(''));
+}
+
+/* ---- nick ---- */
+const ZABLOKOWANE = ['cham', 'idiota', 'admin'];
+const ZW = /[\s​-‍⁠﻿]/u;
+function walidacja(raw) {
+  const v = raw.trim();
+  const n = [...v].length;
+  if (ZW.test(v)) return 'Bez spacji. Zamiast niej wstaw _ albo -.';
+  if (n < 3) return 'Za krótki. Nick ma od 3 do 20 znaków.';
+  if (n > 20) return 'Za długi. Nick ma od 3 do 20 znaków.';
+  const zly = [...v].find(ch => !/[\p{L}\p{N}_-]/u.test(ch));
+  if (zly) return `Znak „${zly}” nie przejdzie. Wolno: litery, cyfry, _ i -.`;
+  if (ZABLOKOWANE.includes(v.toLowerCase())) return 'Tego nicku nie wypiszemy na wizytówce. Wybierz inny.';
+  return '';
+}
+function odswiezNick(pokazBlad) {
+  const pole = $('#nickPole');
+  const n = [...pole.value.trim()].length;
+  $('#nickLicznik').textContent = `${n} / 20`;
+  const b = walidacja(pole.value);
+  if (pokazBlad || !b) {
+    $('#nickBlad').innerHTML = b ? `<svg aria-hidden="true"><use href="#i-blad"/></svg><span>${b}</span>` : '';
+    pole.setAttribute('aria-invalid', b ? 'true' : 'false');
+  }
+  return b;
+}
+function otworzNick(wartosc, blad) {
+  const d = $('#arkuszNick');
+  $('#scrimNick').hidden = false; d.hidden = false;
+  if (innerWidth >= 1024) $('#scrimNick').classList.add('scrim-lekki');
+  const pole = $('#nickPole');
+  pole.value = wartosc || $('#mojNick').textContent;
+  odswiezNick(!!blad);
+  if (!blad && ekran !== 'nick') pole.focus();
+}
+function zamknijNick() { $('#arkuszNick').hidden = true; $('#scrimNick').hidden = true; $('#btnNick').focus(); }
+$('#nickPole').addEventListener('input', () => odswiezNick(true));
+$('#nickAnuluj').addEventListener('click', zamknijNick);
+$('#scrimNick').addEventListener('click', zamknijNick);
+$('#arkuszNick').addEventListener('keydown', e => { if (e.key === 'Escape') zamknijNick(); });
+$('#nickForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (odswiezNick(true)) { $('#nickPole').focus(); return; }
+  $('#mojNick').textContent = $('#nickPole').value.trim();
+  $('#btnNick').setAttribute('aria-label', `Twój nick: ${$('#mojNick').textContent}. Zmień nick`);
+  zamknijNick();
+});
+
+/* ================= GAME ================= */
+const PLIKI = 'abcdefgh';
+let B, sel = null, cele = [], tura = 'w', wymuszona = null, ostatni = null, zablokowana = false, fokus = [5, 2];
+const czas = { w: 177, b: 221 };
+const DIRS = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+const w8 = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+let pid = 0;
+function startPozycja() {
+  B = Array.from({ length: 8 }, () => Array(8).fill(null));
+  const put = (r, c, s, k = false) => B[r][c] = { id: 'p' + (pid++), s, k };
+  [[7, 0], [7, 2], [6, 1], [6, 5], [6, 7], [5, 2], [5, 6], [4, 5]].forEach(([r, c]) => put(r, c, 'w'));
+  put(3, 4, 'w', true);
+  [[0, 1], [0, 3], [0, 7], [1, 2], [1, 6], [2, 1], [2, 3]].forEach(([r, c]) => put(r, c, 'b'));
+  ostatni = [[1, 4], [2, 3]];
+  if (stan === 'bicie') { // czarny pion stanął obok białego -> obowiązkowe bicie
+    B[2][3] = null; put(3, 6, 'b'); ostatni = [[2, 5], [3, 6]];
+  }
+}
+function bicia(r, c) {
+  const p = B[r][c], out = [];
+  for (const [dr, dc] of DIRS) {
+    if (!p.k) {
+      const r1 = r + dr, c1 = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;
+      if (w8(r2, c2) && B[r1][c1] && B[r1][c1].s !== p.s && !B[r2][c2]) out.push({ r: r2, c: c2, bij: [r1, c1] });
+    } else {
+      let rr = r + dr, cc = c + dc;
+      while (w8(rr, cc) && !B[rr][cc]) { rr += dr; cc += dc; }
+      if (w8(rr, cc) && B[rr][cc].s !== p.s) { let lr = rr + dr, lc = cc + dc; while (w8(lr, lc) && !B[lr][lc]) { out.push({ r: lr, c: lc, bij: [rr, cc] }); lr += dr; lc += dc; } }
+    }
+  }
+  return out;
+}
+function kroki(r, c) {
+  const p = B[r][c], out = [], przod = p.s === 'w' ? -1 : 1;
+  for (const [dr, dc] of DIRS) {
+    if (!p.k) { if (dr !== przod) continue; const r1 = r + dr, c1 = c + dc; if (w8(r1, c1) && !B[r1][c1]) out.push({ r: r1, c: c1 }); }
+    else { let rr = r + dr, cc = c + dc; while (w8(rr, cc) && !B[rr][cc]) { out.push({ r: rr, c: cc }); rr += dr; cc += dc; } }
+  }
+  return out;
+}
+function musza(s) { const l = []; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (B[r][c]?.s === s && bicia(r, c).length) l.push([r, c]); return l; }
+function legalne(r, c) {
+  if (wymuszona) return (wymuszona[0] === r && wymuszona[1] === c) ? bicia(r, c) : [];
+  return musza(B[r][c].s).length ? bicia(r, c) : kroki(r, c);
+}
+const pole = (r, c) => PLIKI[c] + (8 - r);
+const opisBierki = p => p ? (p.s === 'w' ? (p.k ? 'biała damka' : 'biały pion') : (p.k ? 'czarna damka' : 'czarny pion')) : 'puste';
+
+function rysujPola() {
+  let h = '';
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const ciemne = (r + c) % 2 === 1;
+    h += `<rect x="${c}" y="${r}" width="1" height="1" style="fill:${ciemne ? 'var(--sq-d)' : 'var(--sq-l)'}"/>`;
+  }
+  // zgięcie składanej planszy
+  h += '<line x1="0" y1="4" x2="8" y2="4" stroke="rgb(0 0 0 / .22)" stroke-width=".03"/><line x1="0" y1="4.035" x2="8" y2="4.035" stroke="rgb(255 255 255 / .28)" stroke-width=".02"/>';
+  for (let r = 0; r < 8; r++) h += `<text x=".06" y="${r + .26}" font-size=".27" font-weight="700" font-family="Atkinson Hyperlegible Next, system-ui, sans-serif" fill="${r % 2 === 0 ? '#5A4636' : '#FFFFFF'}">${8 - r}</text>`;
+  for (let c = 0; c < 8; c++) h += `<text x="${c + .94}" y="7.93" text-anchor="end" font-size=".27" font-weight="700" font-family="Atkinson Hyperlegible Next, system-ui, sans-serif" fill="${c % 2 === 0 ? '#FFFFFF' : '#5A4636'}">${PLIKI[c]}</text>`;
+  $('#lPola').innerHTML = h;
+}
+function wnetrzeBierki(p, wybrana) {
+  const f = p.s === 'w' ? 'url(#gB)' : 'url(#gC)', rim = p.s === 'w' ? '#A89670' : '#6A5C7C', obr = '#1E2B27';
+  let h = '<circle r=".4" cy=".06" fill="rgb(10 10 10 / .35)"/>';
+  h += `<circle r=".39" fill="${f}" stroke="${obr}" stroke-width=".025"/>`;
+  // damka: ten sam krążek, podwójny brzeg + korona (różnica kształtem, nie stosem)
+  if (p.k) {
+    h += `<circle r=".33" fill="none" stroke="${obr}" stroke-width=".03"/><circle r=".29" fill="none" stroke="${rim}" stroke-width=".02"/>`;
+    h += `<path d="M-.19 .1 L-.21 -.1 L-.1 .0 L0 -.16 L.1 .0 L.21 -.1 L.19 .1 Z" fill="${p.s === 'w' ? '#1F1A26' : '#F6F0E1'}"/>`;
+  } else {
+    h += `<circle r=".3" fill="none" stroke="${rim}" stroke-width=".028"/><circle r=".17" fill="none" stroke="${rim}" stroke-width=".024"/>`;
+  }
+  if (wybrana) h += '<circle r=".46" fill="none" stroke="#FFFFFF" stroke-width=".07"/><circle r=".51" fill="none" stroke="#1E2B27" stroke-width=".03"/>';
+  return `<g class="wnetrze">${h}</g>`;
+}
+function synchBierki() {
+  const warstwa = $('#lBierki'), jest = new Set();
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const p = B[r][c]; if (!p) continue;
+    jest.add(p.id);
+    let g = document.getElementById(p.id);
+    const wyb = sel && sel[0] === r && sel[1] === c;
+    if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = p.id; g.setAttribute('class', 'bierka'); warstwa.appendChild(g); }
+    const klucz = `${p.k}|${wyb}`;
+    if (g.dataset.k !== klucz) { g.innerHTML = wnetrzeBierki(p, wyb); g.dataset.k = klucz; }
+    g.classList.toggle('wybrana', !!wyb);
+    g.style.transform = `translate(${c + .5}px, ${r + .5}px)`;
+    if (wyb) warstwa.appendChild(g);
+  }
+  warstwa.querySelectorAll('.bierka').forEach(g => {
+    if (!jest.has(g.id) && !g.classList.contains('znika')) { g.classList.add('znika'); setTimeout(() => g.remove(), RM ? 0 : 160); }
+  });
+}
+function rysuj() {
+  $('#lOstatni').innerHTML = (ostatni || []).map(([r, c]) => `<rect x="${c + .03}" y="${r + .03}" width=".94" height=".94" fill="rgb(240 180 41 / .32)" stroke="#FFFFFF" stroke-width=".06"/>`).join('');
+  $('#lPodp').innerHTML = cele.map(t => t.bij
+    ? `<circle cx="${t.c + .5}" cy="${t.r + .5}" r=".3" fill="none" stroke="#FFF4D6" stroke-width=".09"/><circle cx="${t.c + .5}" cy="${t.r + .5}" r=".35" fill="none" stroke="#1E2B27" stroke-width=".025"/>`
+    : `<circle cx="${t.c + .5}" cy="${t.r + .5}" r=".15" fill="#FFF4D6" stroke="#1E2B27" stroke-width=".035"/>`).join('');
+  synchBierki();
+  // siatka a11y
+  document.querySelectorAll('.pole').forEach(el => {
+    const r = +el.dataset.r, c = +el.dataset.c, p = B[r][c];
+    let l = `${pole(r, c)}, ${opisBierki(p)}`;
+    if (sel && sel[0] === r && sel[1] === c) l += ', zaznaczony';
+    if (cele.some(t => t.r === r && t.c === c)) l += ', możliwy ruch';
+    el.setAttribute('aria-label', l);
+    el.tabIndex = (r === fokus[0] && c === fokus[1]) ? 0 : -1;
+  });
+}
+function budujSiatke() {
+  let h = '';
+  for (let r = 0; r < 8; r++) {
+    h += '<div role="row">';
+    for (let c = 0; c < 8; c++) {
+      const ciemne = (r + c) % 2 === 1;
+      h += ciemne ? `<div class="pole" role="gridcell" data-r="${r}" data-c="${c}"></div>` : '<div aria-hidden="true"></div>';
+    }
+    h += '</div>';
+  }
+  const s = $('#siatka'); s.innerHTML = h;
+  s.addEventListener('pointerdown', e => { const el = e.target.closest('.pole'); if (!el) return; e.preventDefault(); fokus = [+el.dataset.r, +el.dataset.c]; stuk(+el.dataset.r, +el.dataset.c); });
+  s.addEventListener('keydown', e => {
+    let [r, c] = fokus;
+    const m = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (m) {
+      e.preventDefault(); r = Math.min(7, Math.max(0, r + m[0])); c = Math.min(7, Math.max(0, c + m[1]));
+      if ((r + c) % 2 === 0) { if (m[0]) c = c < 7 ? c + 1 : c - 1; else r = r < 7 ? r + 1 : r - 1; }
+      fokus = [r, c]; rysuj(); document.querySelector(`.pole[data-r="${r}"][data-c="${c}"]`).focus();
+    } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stuk(r, c); }
+    else if (e.key === 'Escape') { sel = null; cele = []; rysuj(); }
+  });
+}
+function mow(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(mow.t); mow.t = setTimeout(() => el.hidden = true, 2600); }
+function wibruj() { if (navigator.vibrate) navigator.vibrate(30); }
+function pokazMusza(lista) {
+  $('#lMusi').innerHTML = lista.map(([r, c]) => `<circle cx="${c + .5}" cy="${r + .5}" r=".47" fill="none" stroke="#FFFFFF" stroke-width=".07" stroke-dasharray=".14 .09"/><circle cx="${c + .5}" cy="${r + .5}" r=".52" fill="none" stroke="#1E2B27" stroke-width=".03" stroke-dasharray=".14 .09"/>`).join('');
+}
+function stuk(r, c) {
+  if (tura !== 'w' || zablokowana) return;
+  const p = B[r][c];
+  if (sel) { const t = cele.find(t => t.r === r && t.c === c); if (t) return wykonaj(sel, t); }
+  if (p && p.s === 'w') {
+    if (wymuszona) return;
+    if (sel && sel[0] === r && sel[1] === c) { sel = null; cele = []; rysuj(); ustawTure(); return; }
+    const lm = legalne(r, c), m = musza('w');
+    if (m.length && !lm.length) { pokazMusza(m); mow('Musisz bić. Zaznaczone piony mają bicie.'); wibruj(); return; }
+    if (!lm.length) { mow('Ten pion nie ma teraz ruchu.'); wibruj(); return; }
+    sel = [r, c]; cele = lm; rysuj(); ustawTure(); return;
+  }
+  sel = null; cele = []; rysuj(); ustawTure();
+}
+let ply = 23;
+function zastosuj(z, t) {
+  const p = B[z[0]][z[1]]; B[z[0]][z[1]] = null; B[t.r][t.c] = p;
+  if (t.bij) B[t.bij[0]][t.bij[1]] = null;
+  const dalej = t.bij ? bicia(t.r, t.c) : [];
+  if (!dalej.length && ((p.s === 'w' && t.r === 0) || (p.s === 'b' && t.r === 7))) p.k = true;
+  return dalej;
+}
+function wykonaj(z, t) {
+  $('#lMusi').innerHTML = '';
+  const dalej = zastosuj(z, t);
+  ostatni = [z, [t.r, t.c]];
+  dopiszRuch(`${pole(...z)}${t.bij ? '×' : '–'}${pole(t.r, t.c)}`);
+  if (dalej.length) { wymuszona = [t.r, t.c]; sel = [t.r, t.c]; cele = dalej; rysuj(); ustawTure('Bij dalej: stuknij kolejne pole.'); return; }
+  wymuszona = null; sel = null; cele = []; tura = 'b'; ply++; rysuj(); ustawTure();
+  setTimeout(ruchPrzeciwnika, 1100);
+}
+function ruchPrzeciwnika() {
+  if (stan === 'przeciwnik') return;
+  const opcje = [];
+  const m = musza('b');
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (B[r][c]?.s === 'b') (m.length ? bicia(r, c) : kroki(r, c)).forEach(t => opcje.push([[r, c], t]));
+  if (!opcje.length) { koniec('Wygrana', 'Przeciwnik nie ma już ruchu.'); return; }
+  let [z, t] = opcje[Math.floor(Math.random() * opcje.length)];
+  let dalej = zastosuj(z, t); const start = z;
+  while (dalej.length) { const n = dalej[0]; dalej = zastosuj([t.r, t.c], n); t = n; }
+  ostatni = [start, [t.r, t.c]];
+  dopiszRuch(`${pole(...start)}–${pole(t.r, t.c)}`);
+  tura = 'w'; ply++; rysuj(); ustawTure(); wibruj();
+  $('#live').textContent = `Przeciwnik: ${pole(...start)}–${pole(t.r, t.c)}. Twój ruch.`;
+}
+function ustawTure(pomoc) {
+  const el = $('#tura');
+  const ty = tura === 'w';
+  el.classList.toggle('ich', !ty);
+  document.title = (ty ? '(Twój ruch) ' : '') + 'żurawina kontra ty, Partyjka';
+  if (stan === 'przeciwnik') {
+    el.innerHTML = `<span class="tura-glowna">Ruch przeciwnika</span><div class="baner" role="status"><svg aria-hidden="true"><use href="#i-siec"/></svg><span>Przeciwnik rozłączony. Czekamy jeszcze <span id="karencja">47</span> s, potem wygrywasz.</span></div>`;
+  } else if (stan === 'remis' && !ustawTure.zrobione) {
+    el.innerHTML = `<div class="oferta" role="alertdialog" aria-labelledby="ofertaT"><p id="ofertaT">żurawina proponuje remis.</p><div><button class="btn btn-glowny" id="ofPrzyjmij">Przyjmij</button><button class="btn btn-drugi" id="ofOdrzuc">Odrzuć</button></div></div>`;
+    $('#ofOdrzuc').onclick = () => { ustawTure.zrobione = true; ustawTure(); };
+    $('#ofPrzyjmij').onclick = () => { ustawTure.zrobione = true; koniec('Remis', 'Za porozumieniem.'); };
+  } else {
+    const h = pomoc || (ty ? (sel ? 'Stuknij jedno z zaznaczonych pól.' : 'Stuknij pion, potem pole.') : 'żurawina myśli…');
+    el.innerHTML = `<span class="tura-glowna">${ty ? 'Twój ruch' : 'Ruch przeciwnika'}</span><span class="tura-pomoc">${h}</span>`;
+  }
+  $('#tarczaW').classList.toggle('aktywna', ty); $('#tarczaB').classList.toggle('aktywna', !ty);
+  // dźwignia wciśnięta po stronie gracza, który czeka (fizyczny zegar)
+  $('#dzL').classList.toggle('wcisnieta', ty); $('#dzP').classList.toggle('wcisnieta', !ty);
+}
+function fmt(s) { if (s < 10) return s.toFixed(1); const m = Math.floor(s / 60), x = Math.floor(s % 60); return `${m}:${String(x).padStart(2, '0')}`; }
+function zegary() {
+  $('#czasW').textContent = fmt(czas.w); $('#czasB').textContent = fmt(czas.b);
+  $('#tarczaW').classList.toggle('malo', czas.w < 10); $('#tarczaB').classList.toggle('malo', czas.b < 10);
+}
+const RUCHY = [['c3–d4', 'f6–g5'], ['b2–c3', 'g7–f6'], ['d4–e5', 'f6×d4'], ['c3×e5', 'd6×f4'], ['g3×e5', 'h6–g5'], ['e3–f4', 'g5×e3'], ['d2×f4', 'b6–c5'], ['a3–b4', 'c5×a3'], ['f2–g3', 'a7–b6'], ['e1–d2', 'b6–a5'], ['g3–h4', 'c7–d6'], ['d2–e3', 'e7–d6']];
+function budujZapis() {
+  $('#listaRuchow').innerHTML = RUCHY.map((m, i) => `<li class="${i === RUCHY.length - 1 ? 'ostatni' : ''}"><span>${i + 1}.</span><span>${m[0]}</span><span>${m[1] || ''}</span></li>`).join('');
+}
+function dopiszRuch(t) {
+  const last = RUCHY.at(-1);
+  if (last.length === 1 || last[1] === undefined) last[1] = t; else RUCHY.push([t]);
+  budujZapis();
+}
+function koniec(tytul, powod) {
+  zablokowana = true; tura = '-'; sel = null; cele = []; rysuj();
+  $('#wynikTytul').textContent = tytul; $('#wynikPowod').textContent = powod;
+  $('#wynik').hidden = false; $('#tura').innerHTML = `<span class="tura-glowna">${tytul}</span><span class="tura-pomoc">${powod}</span>`;
+  $('#tarczaW').classList.remove('aktywna'); $('#tarczaB').classList.remove('aktywna');
+  document.title = 'Partyjka';
+  setTimeout(() => $('#wynik button').focus(), 0);
+}
+function dialog(tytul, tresc, tak, nie, fn) {
+  $('#dialogTytul').textContent = tytul; $('#dialogTresc').textContent = tresc;
+  $('#dialogTak').textContent = tak; $('#dialogNie').textContent = nie;
+  $('#scrimGra').hidden = false; $('#dialog').hidden = false; $('#dialogNie').focus();
+  const zamknij = () => { $('#dialog').hidden = true; $('#scrimGra').hidden = true; };
+  $('#dialogNie').onclick = zamknij; $('#scrimGra').onclick = zamknij;
+  $('#dialogTak').onclick = () => { zamknij(); fn(); };
+}
+function initGra() {
+  $('#gra').classList.add('on');
+  const live = document.createElement('div'); live.id = 'live'; live.className = 'sr'; live.setAttribute('aria-live', 'polite'); document.body.appendChild(live);
+  startPozycja(); rysujPola(); budujSiatke(); budujZapis();
+  if (stan === '' ) { sel = [5, 2]; cele = legalne(5, 2); }
+  if (stan === 'bicie') { pokazMusza(musza('w')); }
+  if (stan === 'przeciwnik') { tura = 'b'; $('#wizPrzeciwnik').classList.add('rozlaczony'); $('#statusPrzeciwnik').innerHTML = '<svg aria-hidden="true"><use href="#i-siec"/></svg>rozłączony'; }
+  if (stan === 'malo') { czas.w = 8.4; }
+  if (stan === 'laczenie') { zablokowana = true; $('#laczenie').hidden = false; }
+  rysuj(); ustawTure(stan === 'bicie' ? 'Bicie jest obowiązkowe. Stuknij zaznaczony pion.' : undefined); zegary();
+  if (stan === 'koniec') koniec('Wygrana', 'Przeciwnikowi skończyły się piony.');
+  setInterval(() => {
+    if (zablokowana || tura === '-') return;
+    if (stan === 'malo' && tura === 'w') czas.w = Math.max(0, +(czas.w - .1).toFixed(1));
+    else if (!(stan === 'malo')) { const k = tura === 'w' ? 'w' : 'b'; if (P.get('tick') !== '0') czas[k] = Math.max(0, czas[k] - .1); }
+    zegary();
+    const kar = $('#karencja'); if (kar && Math.random() < .1) kar.textContent = Math.max(0, +kar.textContent - 1);
+  }, 100);
+  $('#btnZeszyt').onclick = () => { $('#zeszyt').classList.add('otwarty'); $('#btnZeszyt').setAttribute('aria-expanded', 'true'); $('#btnZeszytZamknij').focus(); };
+  $('#btnZeszytZamknij').onclick = () => { $('#zeszyt').classList.remove('otwarty'); $('#btnZeszyt').setAttribute('aria-expanded', 'false'); $('#btnZeszyt').focus(); };
+  $('#btnPoddaj').onclick = () => dialog('Poddać partię?', 'Partia skończy się twoją przegraną.', 'Poddaj się', 'Graj dalej', () => koniec('Przegrana', 'Poddanie partii.'));
+  $('#btnWyjdz').onclick = () => dialog('Wstać od stolika?', 'Wyjście oznacza poddanie partii.', 'Wyjdź i poddaj', 'Zostań przy stoliku', () => location.search = '?screen=lobby&theme=' + motyw);
+  $('#btnRemis').onclick = e => { if (e.currentTarget.getAttribute('aria-disabled') === 'true') return; e.currentTarget.setAttribute('aria-disabled', 'true'); e.currentTarget.lastElementChild.textContent = 'Czekasz'; mow('Propozycja remisu wysłana.'); };
+  $('#btnObejrzyj').onclick = () => { $('#wynik').hidden = true; };
+}
+
+/* ---- start ---- */
+if (ekran === 'game') initGra();
+else {
+  initLobby();
+  if (ekran === 'nick') {
+    if (stan === 'ok') otworzNick('Żółć_123');
+    else if (stan === 'zablokowany') otworzNick('cham', true);
+    else otworzNick('Kasia Lis', true);
+  }
+}
+})();
+</script>
+</body>
+</html>

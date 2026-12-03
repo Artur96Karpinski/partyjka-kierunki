@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partyjka: kierunki wizualne do oceny</title>
+<style>
+:root{--bg:#f6f5f1;--fg:#1c1c1a;--muted:#5d5c57;--card:#fff;--line:#dedbd2;--accent:#b4432a}
+@media (prefers-color-scheme:dark){:root{--bg:#171716;--fg:#eceae4;--muted:#a3a19a;--card:#21211f;--line:#363532;--accent:#ff9a7f}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:1040px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 12px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 32px}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:20px}
+p{margin:0;color:var(--muted);font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+a{color:var(--accent);font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+a:hover,a:focus-visible{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Partyjka: kierunki wizualne</h1>
+<p class="lead">Dziewięć propozycji wyglądu (lobby, wybór nicku, partia). Każdy kierunek ma interaktywną makietę, podgląd 12 ramek (telefon/desktop × jasny/ciemny) i opis. Najprościej zacząć od podglądu.</p>
+<ul>
+<li><h2>Atlas</h2><p>Stary atlas ptaków wydrukowany na risografie: granat, morska zieleń i malina.</p><nav><a href="atlas/preview.html">Podgląd 12 ramek</a><a href="atlas/index.html">Makieta</a><a href="https://github.com/Artur96Karpinski/partyjka-kierunki/blob/main/atlas/README.md">Opis</a></nav></li>
+<li><h2>Kapsle</h2><p>Park: betonowy stolik z szachownicą z lastryka, emaliowane tabliczki, kapsle od oranżady.</p><nav><a href="kapsle/preview.html">Podgląd 12 ramek</a><a href="kapsle/index.html">Makieta</a><a href="https://github.com/Artur96Karpinski/partyjka-kierunki/blob/main/kapsle/README.md">Opis</a></nav></li>
+<li><h2>Wycinanka</h2><p>Polska wycinanka ludowa jako współczesny interfejs, nie skansen.</p><nav><a href="wycinanka/preview.html">Podgląd 12 ramek</a><a href="wycinanka/index.html">Makieta</a><a href="https://github.com/Artur96Karpinski/partyjka-kierunki/blob/main/wycinanka/README.md">Opis</a></nav></li>
+<li><h2>Na żywo</h2><p>Najpierw widać, że tu się gra: lobby zaczyna się od toczących się partii.</p><nav><a href="na-zywo/preview.html">Podgląd 12 ramek</a><a href="na-zywo/index.html">Makieta</a><a href="https://github.com/Artur96Karpinski/partyjka-kierunki/blob/main/na-zywo/README.md">Opis</a></nav></li>
+<li><h2>Tablica</h2><p>Filcowa tablica z wtykanymi literkami jak menu w barze mlecznym, z żywymi liczbami.</p><nav><a href="tablica/preview.html">Podgląd 12 ramek</a><a href="tablica/index.html">Makieta</a><a href="https://github.com/Artur96Karpinski/partyjka-kierunki/blob/main/tablica/README.md">Opis</a></nav></li>
+<li><h2>Świetlica</h2><p>Lobby jako przestrzeń: regał z grami, linoleum i stoliki.</p><nav><a href="swietlica/preview.html">Podgląd 12 ramek</a><a href="swietlica/index.html">Makieta</a><a href="https://github.com/Artur96Karpinski/partyjka-kierunki/blob/main/swietlica/README.md">Opis</a></nav></li>
+<li><h2>Jedna lista</h2><p>Jedna spokojna lista z dużą typografią, rozwijana w miejscu.</p><nav><a href="jedna-lista/preview.html">Podgląd 12 ramek</a><a href="jedna-lista/index.html">Makieta</a><a href="https://github.com/Artur96Karpinski/partyjka-kierunki/blob/main/jedna-lista/README.md">Opis</a></nav></li>
+<li><h2>Pierwsza partia</h2><p>Dla kogoś, kto jest tu pierwszy raz: interfejs uczy po drodze, bez samouczka.</p><nav><a href="pierwsza-partia/preview.html">Podgląd 12 ramek</a><a href="pierwsza-partia/index.html">Makieta</a><a href="https://github.com/Artur96Karpinski/partyjka-kierunki/blob/main/pierwsza-partia/README.md">Opis</a></nav></li>
+<li><h2>Szybka gra</h2><p>Jedna decyzja na ekran: pytanie z gotową odpowiedzią.</p><nav><a href="szybka-gra/preview.html">Podgląd 12 ramek</a><a href="szybka-gra/index.html">Makieta</a><a href="https://github.com/Artur96Karpinski/partyjka-kierunki/blob/main/szybka-gra/README.md">Opis</a></nav></li>
+</ul>
+</main>
+</body>
+</html>

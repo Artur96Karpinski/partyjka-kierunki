@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partyjka, kierunek „Kapsle”</title>
+<meta name="theme-color" content="#E3E4DF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C2125" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var t = p.get('theme');
+    var d = document.documentElement;
+    d.dataset.theme = (t === 'dark' || t === 'light') ? t
+      : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (t === 'dark' || t === 'light') d.dataset.themeFixed = '1';
+    if (p.get('demo') === '0') d.classList.add('no-demo');
+    d.classList.add('no-anim');
+  })();
+</script>
+<style>
+/* ============ Tokeny ============ */
+:root {
+  color-scheme: light;
+  --bg: #E3E4DF;            /* beton */
+  --surface: #F6F6F2;       /* lastryko jasne */
+  --surface-2: #D6D8D2;
+  --text: #1E2328;          /* asfalt */
+  --muted: #50575C;
+  --border: #C3C7C0;
+  --border-strong: #7A817E;
+  --plate: #1E3F94;         /* emalia kobaltowa */
+  --on-plate: #FFFFFF;
+  --plate-line: rgb(255 255 255 / .9);
+  --plate-edge: #122A66;
+  --accent: #1E3F94;
+  --signal: #F0A21C;        /* oranżada */
+  --on-signal: #1E2328;
+  --danger: #B3262B;        /* czerwień szyldu */
+  --on-danger: #FFFFFF;
+  --danger-edge: #7C171B;
+  --warning: #7A4B00;
+  --steel: #CED1CB;         /* blacha ocynkowana */
+  --steel-line: #7A817E;
+  --focus: #1E2328;
+  --scrim: rgb(30 35 40 / .55);
+  --table: #B4B8B1;         /* betonowy stolik */
+  --table-shade: rgb(30 35 40 / .28);
+  --speck-a: rgb(30 35 40 / .07);
+  --speck-b: rgb(255 255 255 / .55);
+
+  --f-body: "Sofia Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-cond: "Sofia Sans Condensed", "Sofia Sans", system-ui, sans-serif;
+  --f-sign: "Sofia Sans Extra Condensed", "Sofia Sans Condensed", system-ui, sans-serif;
+
+  --dur-fast: 150ms;
+  --dur-move: 250ms;
+  --dur-sheet: 200ms;
+  --ease-move: cubic-bezier(.2, .7, .2, 1);
+  --demo-h: 52px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1C2125;            /* asfalt nocą */
+  --surface: #272D32;
+  --surface-2: #333A40;
+  --text: #ECEBE6;
+  --muted: #A8AFB3;
+  --border: #3C444A;
+  --border-strong: #7E878D;
+  --plate: #2A4FAE;
+  --on-plate: #FFFFFF;
+  --plate-line: rgb(255 255 255 / .85);
+  --plate-edge: #0F1F4A;
+  --accent: #9DB6FF;
+  --signal: #F5B82E;        /* lampa sodowa */
+  --on-signal: #1C2125;
+  --danger: #FF8A80;
+  --on-danger: #1C2125;
+  --danger-edge: #9C3A33;
+  --warning: #F2C46B;
+  --steel: #3A4248;
+  --steel-line: #8C959B;
+  --focus: #ECEBE6;
+  --scrim: rgb(0 0 0 / .6);
+  --table: #4A5257;
+  --table-shade: rgb(0 0 0 / .45);
+  --speck-a: rgb(0 0 0 / .2);
+  --speck-b: rgb(255 255 255 / .05);
+}
+.no-demo { --demo-h: 0px; }
+.no-anim *, .no-anim *::before, .no-anim *::after { transition: none !important; }
+
+/* ============ Baza ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(var(--speck-a) .8px, transparent 1.4px),
+    radial-gradient(var(--speck-b) .8px, transparent 1.4px);
+  background-size: 17px 19px, 23px 29px;
+  background-position: 0 0, 7px 11px;
+  font: 400 16px/1.5 var(--f-body);
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ico { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* bez container-type: kontener z „layout containment” stałby się blokiem zawierającym dla position: fixed */
+.app { overflow-x: clip; }
+#scrLobby[hidden], #scrGame[hidden] { display: none; }
+h1, h2, h3 { margin: 0; }
+p { margin: 0; }
+
+/* ============ Przełącznik makiety ============ */
+.demo {
+  height: var(--demo-h);
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left));
+  background: #2B3035; color: #F2F2EE;
+  font: 600 15px/1 var(--f-cond);
+  position: relative; z-index: 70;
+}
+.no-demo .demo { display: none; }
+.demo-title { margin-right: auto; display: none; }
+.demo-seg { display: flex; gap: 4px; margin-right: auto; }
+.demo button {
+  min-height: 44px; min-width: 44px; padding: 0 10px;
+  border: 0; border-radius: 8px; background: transparent; color: inherit;
+}
+.demo button[aria-pressed="true"] { background: #F2F2EE; color: #1E2328; }
+.demo :focus-visible { outline-color: #F2F2EE; }
+@media (min-width: 560px) { .demo-title { display: block; } .demo-seg { margin-right: 0; } }
+
+/* ============ Przyciski ============ */
+.btn {
+  position: relative;
+  min-height: 44px; padding: 0 18px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 10px;
+  font: 600 18px/1 var(--f-cond);
+  text-decoration: none; white-space: nowrap;
+}
+.btn-plate {
+  background: var(--plate); color: var(--on-plate);
+  box-shadow: inset 0 0 0 3px var(--plate), inset 0 0 0 4.5px var(--plate-line), 0 3px 0 var(--plate-edge);
+}
+.btn-plate:active { transform: translateY(2px); box-shadow: inset 0 0 0 3px var(--plate), inset 0 0 0 4.5px var(--plate-line), 0 1px 0 var(--plate-edge); }
+.btn-line { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--border-strong); }
+.btn-line:active { background: var(--surface-2); }
+.btn-danger {
+  background: var(--danger); color: var(--on-danger);
+  box-shadow: inset 0 0 0 3px var(--danger), inset 0 0 0 4.5px rgb(255 255 255 / .75), 0 3px 0 var(--danger-edge);
+}
+.btn-lg { min-height: 52px; font-size: 21px; width: 100%; }
+.btn[aria-disabled="true"], .btn:disabled { opacity: .55; cursor: not-allowed; }
+.icon-btn {
+  width: 44px; height: 44px; flex: none;
+  display: inline-grid; place-items: center;
+  border: 0; border-radius: 22px; background: transparent; color: var(--text);
+}
+.icon-btn:active { background: var(--surface-2); }
+@media (hover: hover) {
+  .btn-line:hover, .icon-btn:hover { background: var(--surface-2); }
+}
+
+/* ============ Znak marki ============ */
+.brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; flex: none; }
+.brand-plate { width: 44px; height: 44px; flex: none; position: relative; z-index: 1; }
+.brand-sign {
+  height: 34px; margin-left: -6px; padding: 0 12px 0 14px;
+  display: flex; align-items: center;
+  background: var(--plate); color: var(--on-plate);
+  font: 800 25px/1 var(--f-sign); letter-spacing: .01em;
+  border-radius: 0 8px 8px 0;
+  box-shadow: inset 0 0 0 3px var(--plate), inset 0 0 0 4.5px var(--plate-line), 0 2px 0 var(--plate-edge);
+}
+
+/* ============ Awatar-kapsel ============ */
+.av { width: 40px; height: 40px; flex: none; }
+.av text { font: 800 46px var(--f-sign); }
+.av-sm { width: 32px; height: 32px; }
+.mini-cap { width: 18px; height: 18px; flex: none; }
+
+/* ============ Lobby: nagłówek ============ */
+.topbar {
+  display: flex; align-items: center; gap: 12px;
+  padding: calc(8px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+  max-width: 1440px; margin: 0 auto;
+}
+.online { display: none; color: var(--muted); font-size: 15px; align-items: center; gap: 8px; }
+.online-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 2px var(--text); flex: none; }
+.nick-chip {
+  margin-left: auto;
+  min-height: 44px; max-width: 52vw;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0 10px 0 4px;
+  border: 0; border-radius: 22px;
+  background: var(--surface); box-shadow: inset 0 0 0 2px var(--border-strong);
+  font: 700 17px/1 var(--f-cond);
+}
+.nick-chip .nick-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nick-chip .ico { width: 18px; height: 18px; color: var(--muted); }
+.online-m { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; color: var(--muted); }
+@media (min-width: 640px) { .online { display: inline-flex; } .online-m { display: none; } }
+
+/* ============ Lobby: układ ============ */
+.lobby {
+  display: grid; gap: 28px;
+  padding: 8px max(12px, env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  max-width: 1440px; margin: 0 auto;
+}
+.games-head h1 {
+  font: 800 40px/1 var(--f-sign); letter-spacing: -.005em; color: var(--accent);
+}
+.lead { margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.4; max-width: 38ch; }
+
+.game-grid {
+  list-style: none; margin: 16px 0 0; padding: 0;
+  display: grid; gap: 12px 10px;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+}
+.tile { position: relative; }
+.tile-main {
+  position: relative; width: 100%; min-height: 108px;
+  display: grid; grid-template-rows: auto 1fr auto; justify-items: start; gap: 2px;
+  padding: 12px 14px 12px; text-align: left;
+  border: 0; border-radius: 10px;
+}
+.tile-main::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 7px;
+  border: 1.5px solid var(--plate-line); pointer-events: none;
+}
+.tile.is-live .tile-main {
+  background: var(--plate); color: var(--on-plate);
+  box-shadow: 0 3px 0 var(--plate-edge);
+}
+.tile.is-live .tile-main:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--plate-edge); }
+.tile.is-soon .tile-main { background: var(--steel); color: var(--text); cursor: default; }
+.tile.is-soon .tile-main::after { border: 1.5px dashed var(--steel-line); }
+.tile-ico { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tile-name { font: 800 30px/1.05 var(--f-sign); align-self: end; }
+.tile-meta { font: 600 15px/1.3 var(--f-body); }
+.tile.is-soon .tile-meta { color: var(--muted); }
+.tile-main[aria-current="true"]::before {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: -3px; height: 6px;
+  border-radius: 3px; background: var(--signal); box-shadow: 0 0 0 2px var(--plate-edge);
+}
+.fav {
+  position: absolute; top: 2px; right: 2px; width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 22px; background: transparent;
+}
+.fav svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.tile.is-live .fav { color: var(--on-plate); }
+.tile.is-soon .fav { color: var(--text); }
+.fav[aria-pressed="true"] svg { fill: var(--signal); }
+.tile.is-live .fav:focus-visible { outline-color: var(--on-plate); outline-offset: -4px; }
+
+.tables-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 16px; }
+.tables-head h2 { font: 800 31px/1 var(--f-sign); }
+.tables-head .count { color: var(--muted); font-weight: 700; }
+.tables-cta { display: none; }
+.table-list {
+  list-style: none; margin: 12px 0 0; padding: 0;
+  background: var(--surface); border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+.table-list li + li .trow { border-top: 1.5px dashed var(--border); }
+.trow {
+  width: 100%; min-height: 68px;
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 74px; align-items: center; gap: 12px;
+  padding: 10px 12px; text-align: left;
+  border: 0; background: transparent;
+}
+.trow:active { background: var(--surface-2); }
+@media (hover: hover) { .trow:hover { background: var(--surface-2); } }
+.trow:focus-visible { outline-offset: -4px; }
+.trow-who { display: grid; min-width: 0; }
+.trow-nick { font: 700 18px/1.2 var(--f-cond); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trow-wait { font-size: 14px; color: var(--muted); }
+.trow-tempo { font: 800 25px/1 var(--f-sign); font-variant-numeric: tabular-nums; }
+.trow-color { display: inline-flex; align-items: center; gap: 6px; font: 600 15px/1 var(--f-body); color: var(--muted); }
+
+.park { display: none; }
+.park h2 { font: 800 25px/1 var(--f-sign); }
+.park-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.park-list li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: center; }
+.park-nick { font: 700 16px/1.2 var(--f-cond); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.park-status { font-size: 14px; color: var(--muted); line-height: 1.3; }
+.me-card {
+  margin-top: 24px; padding: 16px;
+  background: var(--surface); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--border);
+}
+.me-card p { color: var(--muted); font-size: 15px; }
+.me-card strong { display: block; color: var(--text); font: 700 20px/1.3 var(--f-cond); margin: 2px 0 12px; overflow-wrap: anywhere; }
+
+.cta-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  padding: 16px max(12px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: linear-gradient(to bottom, transparent, var(--bg) 22px);
+}
+
+@media (min-width: 768px) {
+  .lobby { gap: 36px; padding-left: 24px; padding-right: 24px; }
+  .games-head h1 { font-size: 49px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 640px) {
+  .lobby { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (min-width: 1024px) {
+  .topbar { padding: 16px 32px 8px; }
+  .lobby {
+    grid-template-columns: minmax(340px, 5fr) minmax(400px, 6fr) minmax(220px, 3fr);
+    align-items: start; gap: 32px; padding: 16px 32px 40px;
+  }
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tables { padding-top: 6px; }
+  .tables-cta { display: inline-flex; }
+  .park { display: block; padding-top: 10px; }
+  .cta-bar { display: none; }
+}
+@media (min-width: 1360px) { .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ============ Arkusz / dialog ============ */
+.scrim {
+  position: fixed; inset: 0; z-index: 40; background: var(--scrim);
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--dur-sheet) ease-out, visibility 0s linear var(--dur-sheet);
+}
+.scrim.on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;
+  max-height: 85svh; overflow: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column;
+  padding: 8px max(16px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: var(--surface); border-radius: 20px 20px 0 0;
+  box-shadow: 0 -2px 0 var(--border);
+  transform: translateY(calc(100% + 24px)); visibility: hidden;
+  transition: transform var(--dur-sheet) cubic-bezier(.2, .8, .2, 1), visibility 0s linear var(--dur-sheet);
+}
+.sheet.open { transform: none; visibility: visible; transition-delay: 0s; }
+.grip { width: 36px; height: 4px; border-radius: 2px; background: var(--border-strong); margin: 0 auto 8px; flex: none; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.sheet-head h2 { font: 800 28px/1 var(--f-sign); }
+@media (min-width: 1024px) {
+  .sheet.as-dialog {
+    inset: 0; margin: auto; height: fit-content; width: min(520px, 100% - 48px); max-height: 85dvh;
+    border-radius: 16px; padding: 20px 24px 24px; box-shadow: 0 0 0 1px var(--border), 0 12px 0 -6px var(--table-shade);
+    transform: translateY(16px); opacity: 0;
+    transition: transform var(--dur-sheet) cubic-bezier(.2, .8, .2, 1), opacity var(--dur-sheet) ease-out, visibility 0s linear var(--dur-sheet);
+  }
+  .sheet.as-dialog.open { transform: none; opacity: 1; transition-delay: 0s; }
+  .sheet.as-dialog .grip { display: none; }
+}
+
+/* ============ Edytor nicku ============ */
+.f-label { display: block; margin-top: 12px; font: 700 16px/1.3 var(--f-cond); }
+.field { position: relative; margin-top: 6px; }
+.field input {
+  width: 100%; height: 52px; padding: 0 64px 0 14px;
+  font: 600 18px/1 var(--f-body);
+  background: var(--bg); color: var(--text);
+  border: 2px solid var(--border-strong); border-radius: 8px;
+}
+.field input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.field input[aria-invalid="true"] { border-color: var(--danger); border-width: 3px; }
+.count { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font: 600 15px/1 var(--f-cond); font-variant-numeric: tabular-nums; }
+.help { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.err { display: none; margin-top: 8px; color: var(--danger); font-weight: 600; font-size: 15px; line-height: 1.35; gap: 6px; align-items: flex-start; }
+.err.on { display: flex; }
+.err .ico { width: 20px; height: 20px; margin-top: 1px; }
+.sugg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sugg:empty { display: none; }
+.chip {
+  min-height: 44px; padding: 0 14px; border-radius: 22px; border: 0;
+  background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--border-strong);
+  font: 600 16px/1 var(--f-cond);
+}
+.preview { margin-top: 20px; }
+.preview-label { font: 700 16px/1.3 var(--f-cond); }
+.preview-table {
+  margin-top: 8px; padding: 6px 10px; border-radius: 12px;
+  background-color: var(--table);
+  background-image: radial-gradient(var(--speck-a) .9px, transparent 1.5px), radial-gradient(rgb(255 255 255 / .18) .9px, transparent 1.5px);
+  background-size: 9px 11px, 13px 7px;
+  box-shadow: inset 0 2px 0 var(--table-shade);
+}
+.preview-table .pbar { height: 60px; padding: 0 8px; background: var(--surface); border-radius: 8px; }
+.sheet-actions { margin-top: 20px; }
+
+/* ============ Ekran partii ============ */
+.game {
+  --head-h: 52px; --bar-h: 64px; --act-h: 68px;
+  --board: min(
+    calc(100vw - 8px - env(safe-area-inset-left) - env(safe-area-inset-right)),
+    calc(100dvh - var(--demo-h) - var(--head-h) - 2 * var(--bar-h) - var(--act-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px),
+    600px);
+  height: calc(100dvh - var(--demo-h));
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--head-h) minmax(0, 1fr) auto auto auto auto;
+  grid-template-areas: "head" "." "opp" "board" "me" "actions";
+  justify-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+.g-head {
+  grid-area: head; width: 100%;
+  display: flex; align-items: center; gap: 4px; padding: 0 4px;
+}
+.g-head .brand { display: none; margin-right: 16px; }
+.g-title { display: grid; min-width: 0; margin-right: auto; padding-left: 4px; }
+.g-table { font: 800 23px/1.05 var(--f-sign); }
+.g-rules { font-size: 14px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.pbar {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  height: var(--bar-h); padding: 0 4px;
+}
+#oppBar { grid-area: opp; }
+#meBar { grid-area: me; }
+.game .pbar { width: calc(var(--board) + 8px); max-width: 100%; }
+.pb-who { display: grid; min-width: 0; }
+.pb-nick { display: flex; align-items: center; gap: 6px; min-width: 0; font: 700 18px/1.25 var(--f-cond); }
+.pb-nick .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pb-nick .you { font-weight: 600; color: var(--muted); flex: none; }
+.pb-status { display: flex; align-items: center; gap: 5px; height: 20px; font: 600 15px/20px var(--f-body); color: var(--muted); }
+.pb-status .ico { width: 14px; height: 14px; fill: currentColor; stroke: none; display: none; }
+.pbar[data-active="true"] .pb-status { color: var(--text); font-weight: 700; }
+.pbar[data-active="true"] .pb-status .ico { display: block; }
+
+.clock {
+  min-width: 104px; height: 48px;
+  display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px;
+  padding: 0 12px; border-radius: 8px;
+  border: 2px solid var(--border-strong); background: var(--surface); color: var(--text);
+  font: 700 31px/1 var(--f-cond); font-variant-numeric: tabular-nums;
+}
+.clock .ico { width: 18px; height: 18px; display: none; }
+.clock .ci-play { fill: currentColor; stroke: none; }
+.clock.active { background: var(--signal); color: var(--on-signal); border-color: var(--on-signal); }
+.clock.active .ci-play { display: block; }
+.clock.low { background: var(--danger); color: var(--on-danger); border-color: var(--danger); }
+.clock.low .ci-play { display: none; }
+.clock.low .ci-glass { display: block; }
+
+.board-table {
+  grid-area: board;
+  width: calc(var(--board) + 8px); padding: 4px; border-radius: 10px;
+  background-color: var(--table);
+  background-image: radial-gradient(var(--speck-a) .9px, transparent 1.5px), radial-gradient(rgb(255 255 255 / .16) .9px, transparent 1.5px);
+  background-size: 9px 11px, 13px 7px;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .18), inset 0 -2px 0 var(--table-shade);
+}
+.board {
+  position: relative; width: var(--board); aspect-ratio: 1;
+  border-radius: 4px; overflow: hidden;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .35);
+}
+.board svg { display: block; width: 100%; height: 100%; }
+.cells { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.cells .row { display: flex; flex: 1; }
+.cells .cell { flex: 1; }
+.cells .cell:focus { outline: none; }
+.cells .cell:focus-visible { box-shadow: inset 0 0 0 3px #1E2328, inset 0 0 0 6px #FFFFFF; }
+.coord { font: 700 24px var(--f-cond); }
+.pc { transition: transform var(--dur-move) var(--ease-move); }
+.pc .lift { transition: transform var(--dur-fast) ease-out; }
+.pc.sel .lift { transform: translateY(-5px); }
+.pc .ring { display: none; }
+.pc.sel .ring { display: inline; }
+
+.g-actions {
+  grid-area: actions;
+  width: calc(var(--board) + 8px); max-width: 100%;
+  display: flex; gap: 8px;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+}
+.act { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0 8px; font-size: 17px; }
+.act .ico { width: 20px; height: 20px; }
+.act .badge {
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+  display: inline-grid; place-items: center;
+  background: var(--plate); color: var(--on-plate); font: 700 14px/1 var(--f-cond);
+}
+
+/* Szuflada ruchów i czatu */
+.log-sheet { height: 72svh; }
+.log-tabs { display: flex; gap: 4px; padding: 4px; margin: 4px 0 10px; background: var(--surface-2); border-radius: 10px; }
+.log-tabs button {
+  flex: 1; min-height: 44px; border: 0; border-radius: 8px; background: transparent;
+  font: 700 17px/1 var(--f-cond); color: var(--muted);
+}
+.log-tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--text); }
+.log-panel { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.log-panel[hidden] { display: none; }
+.log-panel h3 { display: none; font: 800 23px/1 var(--f-sign); margin-bottom: 8px; }
+.moves {
+  list-style: none; margin: 0; padding: 0; overflow: auto;
+  display: grid; grid-template-columns: 2.5em 1fr 1fr; align-content: start; row-gap: 2px;
+  font: 600 17px/1.9 var(--f-cond); font-variant-numeric: tabular-nums;
+}
+.moves li { display: contents; }
+.moves .n { color: var(--muted); }
+.moves .cur { background: var(--signal); color: var(--on-signal); border-radius: 4px; padding: 0 6px; justify-self: start; }
+.msgs { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; display: grid; align-content: end; gap: 10px; }
+.msgs li { line-height: 1.4; max-width: 60ch; }
+.msgs b { font: 700 16px/1.3 var(--f-cond); display: block; }
+.msgs li.mine b { color: var(--accent); }
+.composer { display: flex; gap: 8px; margin-top: 12px; }
+.composer input {
+  flex: 1; min-width: 0; height: 48px; padding: 0 14px; font-size: 16px;
+  background: var(--bg); border: 2px solid var(--border-strong); border-radius: 8px;
+}
+.composer .icon-btn { width: 48px; height: 48px; border-radius: 8px; background: var(--plate); color: var(--on-plate); }
+
+/* Menu gry */
+.menu-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; border-top: 1.5px dashed var(--border); }
+.menu-row:first-of-type { border-top: 0; }
+.seg { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: var(--surface-2); }
+.seg button { min-width: 52px; min-height: 44px; border: 0; border-radius: 8px; background: transparent; font: 700 16px/1 var(--f-cond); }
+.seg button[aria-checked="true"] { background: var(--plate); color: var(--on-plate); }
+.switch { width: 60px; height: 44px; border: 0; background: transparent; padding: 0; display: grid; place-items: center; }
+.switch span { width: 52px; height: 30px; border-radius: 15px; background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--border-strong); position: relative; }
+.switch span::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--border-strong); transition: transform var(--dur-fast) ease-out; }
+.switch[aria-checked="true"] span { background: var(--plate); box-shadow: none; }
+.switch[aria-checked="true"] span::after { transform: translateX(22px); background: #fff; }
+
+/* Telefon w poziomie */
+@media (orientation: landscape) and (max-height: 500px) {
+  .game {
+    --board: calc(100dvh - var(--demo-h) - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "board head" "board opp" "board ." "board me" "board actions";
+    column-gap: 12px; justify-items: stretch; align-items: center;
+    padding: calc(4px + env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left));
+  }
+  .game .pbar, .g-actions { width: auto; }
+  .board-table { align-self: start; }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .game {
+    --head-h: 68px; --bar-h: 72px;
+    --board: min(
+      calc(100dvh - var(--demo-h) - var(--head-h) - 24px - 48px),
+      calc(100vw - 64px - 380px - 32px - 48px),
+      780px);
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-rows: var(--head-h) auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "head head" "board opp" "board log" "board me" "board actions";
+    column-gap: 32px; justify-items: stretch;
+    padding: 0 32px 24px;
+  }
+  .g-head { padding: 0; }
+  .g-head .brand { display: inline-flex; }
+  .g-table { font-size: 27px; }
+  .board-table { justify-self: center; align-self: start; padding: 24px; width: calc(var(--board) + 48px); border-radius: 24px; }
+  .game .pbar { width: auto; padding: 0 12px; background: var(--surface); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--border); }
+  .clock { font-size: 39px; height: 56px; min-width: 128px; }
+  .g-actions { width: auto; padding-bottom: 0; }
+  .act[data-log] { display: none; }
+  /* panel zamiast szuflady */
+  .sheet.log-sheet {
+    grid-area: log; position: static; z-index: auto; height: auto; max-height: none;
+    transform: none; visibility: visible; opacity: 1;
+    margin: 12px 0; padding: 16px; border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--border);
+    display: grid; grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; overflow: hidden;
+  }
+  .log-sheet .grip, .log-sheet .sheet-head, .log-tabs { display: none; }
+  .log-panel[hidden] { display: flex; }
+  .log-panel h3 { display: block; }
+  #panelChat { border-top: 1.5px dashed var(--border); padding-top: 14px; }
+}
+
+/* ============ Dialog potwierdzenia ============ */
+.dialog {
+  position: fixed; z-index: 50; left: 12px; right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  max-width: 420px; margin: 0 auto; overflow: hidden;
+  padding: 26px 18px 16px; border-radius: 16px;
+  background: var(--surface); box-shadow: 0 0 0 1px var(--border);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: transform var(--dur-sheet) cubic-bezier(.2, .8, .2, 1), opacity var(--dur-sheet) ease-out, visibility 0s linear var(--dur-sheet);
+}
+.dialog::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--danger); }
+.dialog.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.dialog h2 { font: 800 28px/1.05 var(--f-sign); }
+.dialog p { margin-top: 8px; color: var(--muted); }
+.dlg-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+@media (min-width: 1024px) {
+  .dialog { top: 0; bottom: 0; height: fit-content; margin: auto; }
+  .dlg-actions { flex-direction: row-reverse; justify-content: flex-start; }
+  .dlg-actions .btn { width: auto; }
+}
+
+/* ============ Toast ============ */
+.toast {
+  position: fixed; left: 50%; z-index: 60;
+  top: calc(var(--demo-h) + env(safe-area-inset-top) + 8px);
+  max-width: min(92vw, 420px); padding: 12px 16px; border-radius: 10px;
+  background: var(--text); color: var(--bg);
+  font: 600 15px/1.35 var(--f-body);
+  opacity: 0; transform: translate(-50%, -8px); pointer-events: none;
+  transition: opacity var(--dur-fast) ease-out, transform var(--dur-fast) ease-out;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.bottom { top: auto; bottom: calc(92px + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) { .toast.bottom { bottom: 24px; } }
+
+/* ============ Mniej ruchu ============ */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-move: 0ms; }
+  .sheet, .sheet.as-dialog, .dialog {
+    transform: none !important; opacity: 0;
+    transition: opacity 100ms linear, visibility 0s linear 100ms !important;
+  }
+  .sheet.open, .dialog.open { opacity: 1; transition-delay: 0s !important; }
+  .toast { transition: opacity 100ms linear; transform: translate(-50%, 0); }
+  .tile-main:active, .btn-plate:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<!-- ============ Sprite: ikony, kapsle, czajka, faktury ============ -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs id="spriteDefs">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.3 1.05 6.1L12 16.8l-5.5 2.9 1.05-6.1L3.1 9.3l6.15-.9z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5l-4-4L4 16z M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2.5 4L17 13H5"/></symbol>
+    <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z M8 9h8 M8 12h5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7.5 3v3.5L12 12l-4.5 5.5V21M16.5 3v3.5L12 12l4.5 5.5V21"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-5 16-3-6.5z M12 13.5L20 4"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 17h-19z M12 10v4.5 M12 17.6v.2"/></symbol>
+
+    <!-- Ikony gier (32×32) -->
+    <symbol id="g-warcaby" viewBox="0 0 32 32"><circle cx="12" cy="19" r="8"/><circle cx="12" cy="19" r="3.5"/><circle cx="21" cy="12" r="8"/><circle cx="21" cy="12" r="3.5"/></symbol>
+    <symbol id="g-szachy" viewBox="0 0 32 32"><circle cx="16" cy="8.5" r="3.5"/><path d="M12.5 13.5h7M13.5 13.5c0 5-3 8.5-4.5 12h14c-1.5-3.5-4.5-7-4.5-12M8 27.5h16"/></symbol>
+    <symbol id="g-chinczyk" viewBox="0 0 32 32"><path d="M12 4h8v8h8v8h-8v8h-8v-8H4v-8h8z"/><circle cx="16" cy="8" r="1.6" fill="currentColor"/><circle cx="8" cy="16" r="1.6" fill="currentColor"/><circle cx="24" cy="16" r="1.6" fill="currentColor"/><circle cx="16" cy="24" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="g-tysiac" viewBox="0 0 32 32"><rect x="5" y="7" width="13" height="19" rx="2" transform="rotate(-10 11.5 16.5)"/><rect x="14" y="6" width="13" height="19" rx="2" transform="rotate(8 20.5 15.5)"/></symbol>
+    <symbol id="g-makao" viewBox="0 0 32 32"><rect x="9" y="4" width="14" height="23" rx="2"/><path d="M13 10.5h6l-4 10"/></symbol>
+    <symbol id="g-kosci" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="4"/><circle cx="11" cy="11" r="1.8" fill="currentColor"/><circle cx="21" cy="11" r="1.8" fill="currentColor"/><circle cx="16" cy="16" r="1.8" fill="currentColor"/><circle cx="11" cy="21" r="1.8" fill="currentColor"/><circle cx="21" cy="21" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="g-mlynek" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="1"/><rect x="9" y="9" width="14" height="14" rx="1"/><rect x="13.5" y="13.5" width="5" height="5" rx="1"/><path d="M16 4v9.5M16 18.5V28M4 16h9.5M18.5 16H28"/></symbol>
+
+    <!-- Czajka na emaliowanej tabliczce -->
+    <symbol id="czajka" viewBox="0 0 64 64">
+      <path d="M30.5 43.5l-1.8 12.5M28.7 56h-3.6M35 43.5l1.2 12.5M36.2 56h3.4" fill="none" stroke="#B4535E" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M47 27c0-4-4-6.5-9-4.6C31 25 22.5 28.5 14.5 33L6 36.2l7.5 2C20 41.5 29 45 37 43c7-1.8 10.4-8.6 10-16z" fill="#1F5848" stroke="#14181B" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M21.5 31.6c5-2.8 10.4-4 15.6-3.6-4.2 2.4-9.6 4.3-15.6 5.3z" fill="#6E4F9E"/>
+      <path d="M46.2 30.5c-.8 7-4.8 11.2-10.4 12.5-6.6 1.4-13.4-.8-19-4 8 .9 16.5.4 22.6-3.1 3.4-2 5.6-3.8 6.8-5.4z" fill="#FFFFFF" stroke="#14181B" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M40 23.6c4 0 7.2 2.6 7.2 6.6-1.8 2.4-5.2 2.8-8 1-1.4-2.2-1.4-5.4.8-7.6z" fill="#14181B"/>
+      <circle cx="43.6" cy="18.2" r="6.2" fill="#14181B"/>
+      <ellipse cx="45.4" cy="21.2" rx="3.4" ry="2.2" fill="#FFFFFF"/>
+      <circle cx="45.2" cy="17.2" r="1.35" fill="#FFFFFF"/><circle cx="45.4" cy="17.2" r=".7" fill="#14181B"/>
+      <path d="M49.4 17.4l4.8 1.1-4.8 1.2z" fill="#14181B"/>
+      <path d="M40.6 13.2C36.8 8.6 31 6.8 25.4 8.2c-1.6.4-2.2-1-.6-1.8" fill="none" stroke="#14181B" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="czajka-plate" viewBox="0 0 64 64">
+      <rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="#F6F6F2" stroke="#1E3F94" stroke-width="3"/>
+      <rect x="6" y="6" width="52" height="52" rx="9" fill="none" stroke="#1E3F94" stroke-width="1.2"/>
+      <use href="#czajka" x="4" y="3" width="56" height="56"/>
+      <circle cx="11" cy="11" r="1.6" fill="#7A817E"/><circle cx="53" cy="53" r="1.6" fill="#7A817E"/>
+    </symbol>
+
+    <!-- Gradienty kapsli -->
+    <radialGradient id="gw" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E2E1DA"/></radialGradient>
+    <radialGradient id="gb" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#2B2E33"/><stop offset="1" stop-color="#1C1E21"/></radialGradient>
+    <filter id="chalk" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="app">
+  <div class="demo" role="region" aria-label="Przełącznik makiety">
+    <span class="demo-title">Kierunek „Kapsle”</span>
+    <div class="demo-seg" role="group" aria-label="Ekran">
+      <button type="button" data-screen="lobby">Lobby</button>
+      <button type="button" data-screen="nick">Nick</button>
+      <button type="button" data-screen="game">Partia</button>
+    </div>
+    <button type="button" id="themeBtn" aria-pressed="false">Ciemny</button>
+  </div>
+
+  <!-- ============ LOBBY ============ -->
+  <div id="scrLobby">
+    <header class="topbar">
+      <a class="brand" href="?screen=lobby" aria-label="Partyjka, strona główna">
+        <svg class="brand-plate" aria-hidden="true"><use href="#czajka-plate"/></svg>
+        <span class="brand-sign">Partyjka</span>
+      </a>
+      <p class="online"><span class="online-dot" aria-hidden="true"></span>214 osób w parku</p>
+      <button type="button" class="nick-chip" id="nickChip" aria-haspopup="dialog">
+        <span id="chipAv"></span>
+        <span class="nick-name" id="chipName">kuba_z_bloku</span>
+        <svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg>
+        <span class="sr-only">, zmień nick</span>
+      </button>
+    </header>
+
+    <main class="lobby" id="lobbyMain">
+      <section class="games" aria-labelledby="gamesTitle">
+        <div class="games-head">
+          <h1 id="gamesTitle">W co gramy?</h1>
+          <p class="lead">Gwiazdka przypina grę na górze listy.</p>
+          <p class="online-m"><span class="online-dot" aria-hidden="true"></span>214 osób w parku, 37 partii w toku</p>
+        </div>
+        <ul class="game-grid" id="gameGrid"></ul>
+      </section>
+
+      <section class="tables" id="tables" aria-labelledby="tablesTitle" tabindex="-1">
+        <div class="tables-head">
+          <div>
+            <h2 id="tablesTitle">Stoły do warcabów <span class="count">(4)</span></h2>
+            <p class="lead">Warcaby 8×8, zasady międzynarodowe. Wybierz stół, żeby usiąść.</p>
+          </div>
+          <button type="button" class="btn btn-plate tables-cta" data-create>Załóż stół</button>
+        </div>
+        <ul class="table-list" id="tableList"></ul>
+      </section>
+
+      <aside class="park" aria-labelledby="parkTitle">
+        <h2 id="parkTitle">W parku teraz</h2>
+        <ul class="park-list" id="parkList"></ul>
+        <div class="me-card">
+          <p>Grasz jako</p>
+          <strong id="meCardNick">kuba_z_bloku</strong>
+          <button type="button" class="btn btn-line" id="meCardBtn" aria-haspopup="dialog">Zmień nick</button>
+        </div>
+      </aside>
+    </main>
+
+    <div class="cta-bar"><button type="button" class="btn btn-plate btn-lg" data-create>Załóż stół</button></div>
+  </div>
+
+  <!-- ============ PARTIA ============ -->
+  <div id="scrGame" class="game" hidden>
+    <header class="g-head">
+      <button type="button" class="icon-btn" id="leaveBtn" aria-label="Opuść stół"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <a class="brand" href="?screen=lobby" aria-label="Partyjka, strona główna">
+        <svg class="brand-plate" aria-hidden="true"><use href="#czajka-plate"/></svg>
+        <span class="brand-sign">Partyjka</span>
+      </a>
+      <div class="g-title">
+        <span class="g-table">Stół 14</span>
+        <span class="g-rules">Warcaby 8×8, 5 + 3</span>
+      </div>
+      <button type="button" class="icon-btn" id="menuBtn" aria-haspopup="dialog" aria-label="Menu gry"><svg class="ico" aria-hidden="true"><use href="#i-dots"/></svg></button>
+    </header>
+
+    <div class="pbar" id="oppBar" data-active="false">
+      <span data-av></span>
+      <div class="pb-who">
+        <span class="pb-nick"><span class="name">Babcia_Hela</span><svg class="mini-cap" role="img" aria-label="czarne"><use href="#cap-b"/></svg></span>
+        <span class="pb-status"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-status>gra czarnymi</span></span>
+      </div>
+      <div class="clock" id="oppClock" role="timer" aria-label="Zegar: Babcia_Hela"><svg class="ico ci-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="ico ci-glass" aria-hidden="true"><use href="#i-glass"/></svg><span data-time>3:41</span></div>
+    </div>
+
+    <div class="board-table">
+      <div class="board" id="board">
+        <svg id="boardSvg" viewBox="0 0 800 800" aria-hidden="true"></svg>
+        <div class="cells" id="cells" role="grid" aria-label="Plansza, grasz białymi"></div>
+      </div>
+    </div>
+
+    <div class="pbar" id="meBar" data-active="true">
+      <span data-av></span>
+      <div class="pb-who">
+        <span class="pb-nick"><span class="name" data-me-nick>kuba_z_bloku</span><span class="you">(ty)</span><svg class="mini-cap" role="img" aria-label="białe"><use href="#cap-w"/></svg></span>
+        <span class="pb-status"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-status>Twój ruch</span></span>
+      </div>
+      <div class="clock active" id="meClock" role="timer" aria-label="Twój zegar"><svg class="ico ci-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="ico ci-glass" aria-hidden="true"><use href="#i-glass"/></svg><span data-time>4:58</span></div>
+    </div>
+
+    <section class="sheet log-sheet" id="logSheet" role="dialog" aria-modal="true" aria-labelledby="logTitle">
+      <div class="grip" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="logTitle">Ruchy i czat</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Zamknij"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="log-tabs" role="tablist" aria-label="Ruchy i czat">
+        <button type="button" role="tab" id="tabMoves" aria-controls="panelMoves" aria-selected="true">Ruchy</button>
+        <button type="button" role="tab" id="tabChat" aria-controls="panelChat" aria-selected="false" tabindex="-1">Czat (2)</button>
+      </div>
+      <div class="log-panel" id="panelMoves" role="tabpanel" aria-labelledby="tabMoves">
+        <h3>Ruchy</h3>
+        <ol class="moves" id="movesList" aria-label="Zapis ruchów"></ol>
+      </div>
+      <div class="log-panel" id="panelChat" role="tabpanel" aria-labelledby="tabChat" hidden>
+        <h3>Czat</h3>
+        <ul class="msgs" id="msgs" aria-live="polite"></ul>
+        <form class="composer" id="composer">
+          <label for="chatInput" class="sr-only">Wiadomość do przeciwnika</label>
+          <input id="chatInput" autocomplete="off" maxlength="200" placeholder="Napisz do przeciwnika" enterkeyhint="send">
+          <button type="submit" class="icon-btn" aria-label="Wyślij"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></button>
+        </form>
+      </div>
+    </section>
+
+    <nav class="g-actions" aria-label="Akcje partii">
+      <button type="button" class="btn btn-line act" id="drawBtn" aria-label="Zaproponuj remis"><svg class="ico" aria-hidden="true"><use href="#i-half"/></svg><span>Remis</span></button>
+      <button type="button" class="btn btn-line act" id="resignBtn"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><span>Poddaj się</span></button>
+      <button type="button" class="btn btn-line act" id="logBtn" data-log aria-haspopup="dialog"><span>Ruchy i czat</span><span class="badge" aria-label="2 nowe wiadomości">2</span></button>
+    </nav>
+  </div>
+
+  <!-- ============ Warstwy wspólne ============ -->
+  <div class="scrim" id="scrim"></div>
+
+  <section class="sheet as-dialog" id="nickSheet" role="dialog" aria-modal="true" aria-labelledby="nickTitle">
+    <div class="grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="nickTitle">Twój nick</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Zamknij"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <form id="nickForm" novalidate>
+      <label for="nickInput" class="f-label">Nick przy stole</label>
+      <div class="field">
+        <input id="nickInput" name="nick" maxlength="20" autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="nickHelp nickErr">
+        <span class="count" id="nickCount" aria-hidden="true">0/20</span>
+      </div>
+      <p class="help" id="nickHelp">Od 3 do 20 znaków: litery, cyfry, _ i -. Bez spacji.</p>
+      <p class="err" id="nickErr" aria-live="polite"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg><span id="nickErrText"></span></p>
+      <div class="sugg" id="nickSugg" aria-label="Podpowiedzi nicku"></div>
+      <div class="preview">
+        <p class="preview-label">Tak zobaczą cię przy stole</p>
+        <div class="preview-table">
+          <div class="pbar" aria-hidden="true">
+            <span id="prevAv"></span>
+            <div class="pb-who">
+              <span class="pb-nick"><span class="name" id="prevNick">kuba_z_bloku</span><span class="you">(ty)</span><svg class="mini-cap"><use href="#cap-w"/></svg></span>
+              <span class="pb-status"><span>grasz białymi</span></span>
+            </div>
+            <div class="clock"><span>5:00</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-actions"><button type="submit" class="btn btn-plate btn-lg" id="nickSave">Zapisz nick</button></div>
+    </form>
+  </section>
+
+  <section class="sheet as-dialog" id="menuSheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div class="grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="menuTitle">Menu gry</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Zamknij"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="help">Warcaby 8×8, 5 min + 3 s na ruch</p>
+    <div class="menu-row" style="margin-top:8px">
+      <span id="langLbl">Język</span>
+      <div class="seg" role="radiogroup" aria-labelledby="langLbl">
+        <button type="button" role="radio" aria-checked="true" lang="pl" aria-label="Polski">PL</button>
+        <button type="button" role="radio" aria-checked="false" lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+    <div class="menu-row">
+      <span id="vibLbl">Wibracje w mojej turze</span>
+      <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="vibLbl"><span></span></button>
+    </div>
+    <div class="menu-row"><button type="button" class="btn btn-line" id="menuLeave" style="width:100%">Opuść stół</button></div>
+  </section>
+
+  <section class="sheet as-dialog" id="resultSheet" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+    <div class="grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="resTitle">Przegrana</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Zamknij i pokaż planszę"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="help" id="resReason">Poddanie partii. Wygrywa Babcia_Hela.</p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-plate btn-lg" id="rematchBtn">Rewanż</button>
+      <button type="button" class="btn btn-line btn-lg" data-to-lobby>Wróć do lobby</button>
+    </div>
+  </section>
+
+  <div class="dialog" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cfText">
+    <h2 id="cfTitle">Poddać partię?</h2>
+    <p id="cfText">Wygrana przypadnie przeciwnikowi. Tej decyzji nie da się cofnąć.</p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-danger btn-lg" id="cfOk">Poddaj się</button>
+      <button type="button" class="btn btn-line btn-lg" id="cfCancel">Graj dalej</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = document.documentElement;
+  var params = new URLSearchParams(location.search);
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Kapsle: karbowany brzeg (21 karbów jak w prawdziwym kapslu) ---------- */
+  function crimp(cx, cy, R, r) {
+    var n = 42, d = '';
+    for (var i = 0; i < n; i++) {
+      var a = i / n * Math.PI * 2 - Math.PI / 2, rad = i % 2 ? r : R;
+      d += (i ? 'L' : 'M') + (cx + rad * Math.cos(a)).toFixed(2) + ' ' + (cy + rad * Math.sin(a)).toFixed(2);
+    }
+    return d + 'Z';
+  }
+  function crown(color) {
+    return '<path d="M31 60 L27 37 L39.5 47 L50 31 L60.5 47 L73 37 L69 60 Z" fill="' + color + '"/>' +
+           '<rect x="31" y="63" width="38" height="6" rx="2" fill="' + color + '"/>';
+  }
+  var C = crimp(50, 50, 40.5, 36.5);
+  var defs = $('#spriteDefs');
+  var capDefs =
+    '<symbol id="crimp-av" viewBox="0 0 100 100"><path d="' + crimp(50, 50, 49, 44.5) + '" stroke-linejoin="round"/></symbol>' +
+    /* pion biały: biały kapsel z czerwonym nadrukiem */
+    '<symbol id="cap-w" viewBox="0 0 100 100">' +
+      '<circle cx="52" cy="55" r="39" fill="rgb(0 0 0 / .28)"/>' +
+      '<path d="' + C + '" fill="#E4E3DC" stroke="#5F6461" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="50" r="31" fill="url(#gw)" stroke="#B9B8B0" stroke-width="1"/>' +
+      '<circle cx="50" cy="50" r="21" fill="none" stroke="#C1272D" stroke-width="5.5"/>' +
+      '<circle cx="50" cy="50" r="8" fill="#C1272D"/>' +
+    '</symbol>' +
+    /* pion czarny: grafitowy kapsel z nadrukiem w kolorze oranżady */
+    '<symbol id="cap-b" viewBox="0 0 100 100">' +
+      '<circle cx="52" cy="55" r="39" fill="rgb(0 0 0 / .3)"/>' +
+      '<path d="' + C + '" fill="#17181A" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="50" r="31" fill="url(#gb)" stroke="#0B0C0D" stroke-width="1"/>' +
+      '<circle cx="50" cy="50" r="21" fill="none" stroke="#F0A21C" stroke-width="5.5"/>' +
+      '<circle cx="50" cy="50" r="8" fill="#F0A21C"/>' +
+    '</symbol>' +
+    /* damka biała: kapsel odwrócony — widać zagięty brzeg, wkładkę i koronę */
+    '<symbol id="king-w" viewBox="0 0 100 100">' +
+      '<circle cx="52" cy="55" r="39" fill="rgb(0 0 0 / .28)"/>' +
+      '<path d="' + C + '" fill="#D2D1C9" stroke="#5F6461" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="50" r="33" fill="#B9B8AF"/>' +
+      '<circle cx="50" cy="50" r="33" fill="none" stroke="#8E8D85" stroke-width="2.5" stroke-dasharray="3 2.2"/>' +
+      '<circle cx="50" cy="50" r="28" fill="#F7F5EE"/>' +
+      crown('#C1272D') +
+    '</symbol>' +
+    '<symbol id="king-b" viewBox="0 0 100 100">' +
+      '<circle cx="52" cy="55" r="39" fill="rgb(0 0 0 / .3)"/>' +
+      '<path d="' + C + '" fill="#17181A" stroke="#0B0C0D" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="50" r="33" fill="#34373C"/>' +
+      '<circle cx="50" cy="50" r="33" fill="none" stroke="#55595F" stroke-width="2.5" stroke-dasharray="3 2.2"/>' +
+      '<circle cx="50" cy="50" r="28" fill="#202226"/>' +
+      crown('#F0A21C') +
+    '</symbol>';
+
+  /* Lastryko: deterministyczne okruchy kamienia */
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function terrazzo(id, base, chips, seed, count, size) {
+    var r = rng(seed), s = '<pattern id="' + id + '" width="' + size + '" height="' + size + '" patternUnits="userSpaceOnUse"><rect width="' + size + '" height="' + size + '" fill="' + base + '"/>';
+    for (var i = 0; i < count; i++) {
+      var x = r() * size, y = r() * size, rad = 1.4 + r() * 3.8, k = 3 + Math.floor(r() * 3), rot = r() * 6.28, pts = [];
+      for (var j = 0; j < k; j++) { var a = rot + j / k * 6.28, rr = rad * (.6 + r() * .5); pts.push((x + rr * Math.cos(a)).toFixed(1) + ',' + (y + rr * Math.sin(a)).toFixed(1)); }
+      s += '<polygon points="' + pts.join(' ') + '" fill="' + chips[Math.floor(r() * chips.length)] + '"/>';
+    }
+    return s + '</pattern>';
+  }
+  capDefs += terrazzo('terrL', '#DEDCD4', ['#BDB9AE', '#A19C91', '#F9F8F3', '#B48765', '#7D827E', '#CBC7BC'], 7, 70, 230);
+  capDefs += terrazzo('terrD', '#66746B', ['#5A675F', '#75837A', '#536058', '#7F8C85', '#5F6D64'], 11, 60, 230);
+  defs.insertAdjacentHTML('beforeend', capDefs);
+
+  var CAP_COLORS = { red: '#C1272D', cobalt: '#1E3F94', green: '#2E7D4F', yellow: '#F0A21C', graphite: '#2A2C30' };
+  function avatar(nick, color, cls) {
+    var c = CAP_COLORS[color] || CAP_COLORS.cobalt;
+    var ch = (nick.replace(/[_\-\d]/g, '')[0] || nick[0] || '?').toUpperCase();
+    var ink = color === 'yellow' ? '#1E2328' : '#FFFFFF';
+    return '<svg class="av ' + (cls || '') + '" viewBox="0 0 100 100" aria-hidden="true"><use href="#crimp-av" fill="' + c + '"/>' +
+      '<circle cx="50" cy="50" r="35" fill="' + c + '" stroke="rgb(255 255 255 / .6)" stroke-width="2.5"/>' +
+      '<text x="50" y="51" dy=".34em" text-anchor="middle" fill="' + ink + '">' + ch + '</text></svg>';
+  }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- Dane makiety ---------- */
+  var me = { nick: 'kuba_z_bloku', color: 'cobalt' };
+  var games = [
+    { id: 'warcaby', name: 'Warcaby', live: true, meta: '4 stoły czekają' },
+    { id: 'szachy', name: 'Szachy' }, { id: 'chinczyk', name: 'Chińczyk' }, { id: 'tysiac', name: 'Tysiąc' },
+    { id: 'makao', name: 'Makao' }, { id: 'kosci', name: 'Kości' }, { id: 'mlynek', name: 'Młynek' }
+  ];
+  var favs = { warcaby: true, kosci: true };
+  var tables = [
+    { nick: 'Babcia_Hela', color: 'red', tempo: '5 + 3', tempoSr: '5 minut plus 3 sekundy', side: 'w', wait: 'czeka od 2 min' },
+    { nick: 'Zbyszek_z_trzepaka', color: 'green', tempo: '3 + 2', tempoSr: '3 minuty plus 2 sekundy', side: 'r', wait: 'czeka od minuty' },
+    { nick: 'Majka-88', color: 'yellow', tempo: '10 + 5', tempoSr: '10 minut plus 5 sekund', side: 'b', wait: 'czeka od 5 min' },
+    { nick: 'pan_Rysio', color: 'graphite', tempo: '5 + 3', tempoSr: '5 minut plus 3 sekundy', side: 'w', wait: 'przed chwilą' }
+  ];
+  var SIDE = { w: 'białe', b: 'czarne', r: 'losowo' };
+  var SIDE_SR = { w: 'grasz białymi', b: 'grasz czarnymi', r: 'kolor losowy' };
+  var park = [
+    ['Babcia_Hela', 'red', 'czeka przy stole'], ['teściowa_Krysia', 'green', 'gra w warcaby'],
+    ['Ola', 'cobalt', 'gra w warcaby'], ['Zbyszek_z_trzepaka', 'green', 'czeka przy stole'],
+    ['Majka-88', 'yellow', 'czeka przy stole'], ['Gość-4821', 'graphite', 'rozgląda się']
+  ];
+
+  /* ---------- Lobby ---------- */
+  var grid = $('#gameGrid');
+  function renderGames() {
+    var order = games.slice().sort(function (a, b) { return (favs[b.id] ? 1 : 0) - (favs[a.id] ? 1 : 0) || games.indexOf(a) - games.indexOf(b); });
+    grid.innerHTML = order.map(function (g) {
+      var f = !!favs[g.id];
+      return '<li class="tile ' + (g.live ? 'is-live' : 'is-soon') + '" data-id="' + g.id + '">' +
+        '<button type="button" class="tile-main" ' + (g.live ? 'aria-current="true"' : 'aria-disabled="true"') + ' aria-describedby="meta-' + g.id + '">' +
+          '<svg class="tile-ico" aria-hidden="true"><use href="#g-' + g.id + '"/></svg>' +
+          '<span class="tile-name">' + g.name + '</span>' +
+          '<span class="tile-meta" id="meta-' + g.id + '">' + (g.live ? g.meta : 'Wkrótce') + '</span>' +
+        '</button>' +
+        '<button type="button" class="fav" aria-pressed="' + f + '" aria-label="Ulubiona gra: ' + g.name + '"><svg aria-hidden="true"><use href="#i-star"/></svg></button>' +
+      '</li>';
+    }).join('');
+  }
+  function toggleFav(li) {
+    var id = li.dataset.id, g = games.filter(function (x) { return x.id === id; })[0];
+    var items = $$('.tile', grid);
+    var first = new Map(items.map(function (el) { return [el, el.getBoundingClientRect()]; }));
+    favs[id] = !favs[id];
+    li.querySelector('.fav').setAttribute('aria-pressed', String(!!favs[id]));
+    items.sort(function (a, b) {
+      return (favs[b.dataset.id] ? 1 : 0) - (favs[a.dataset.id] ? 1 : 0) ||
+        games.findIndex(function (x) { return x.id === a.dataset.id; }) - games.findIndex(function (x) { return x.id === b.dataset.id; });
+    });
+    items.forEach(function (el) { grid.appendChild(el); });
+    li.querySelector('.fav').focus({ preventScroll: true });
+    if (!reduced.matches) {
+      items.forEach(function (el) {
+        var f = first.get(el), l = el.getBoundingClientRect(), dx = f.left - l.left, dy = f.top - l.top;
+        if (dx || dy) el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      });
+    }
+    say(g.name + (favs[id] ? ': przypięta na górze listy' : ': odpięta'));
+  }
+  grid.addEventListener('click', function (e) {
+    var fav = e.target.closest('.fav');
+    if (fav) { toggleFav(fav.closest('.tile')); return; }
+    var main = e.target.closest('.tile-main');
+    if (!main) return;
+    var li = main.closest('.tile'), g = games.filter(function (x) { return x.id === li.dataset.id; })[0];
+    if (!g.live) { toast(g.name + ' jeszcze w drodze. Gwiazdka przypnie je na górze, gdy będą gotowe.', true); return; }
+    var t = $('#tables');
+    if (matchMedia('(max-width: 1023px)').matches) t.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    t.focus({ preventScroll: true });
+  });
+
+  function renderTables() {
+    $('#tableList').innerHTML = tables.map(function (t) {
+      var capRef = t.side === 'b' ? '#cap-b' : '#cap-w';
+      var cap = t.side === 'r'
+        ? '<svg class="mini-cap" viewBox="0 0 100 100" aria-hidden="true"><use href="#cap-w" width="100" height="100"/><use href="#cap-b" width="100" height="100" style="clip-path: inset(0 0 0 50%)"/></svg>'
+        : '<svg class="mini-cap" aria-hidden="true"><use href="' + capRef + '"/></svg>';
+      return '<li><button type="button" class="trow" aria-label="' + esc(t.nick) + ', ' + t.tempoSr + ', ' + SIDE_SR[t.side] + ', ' + t.wait + '. Usiądź przy stole">' +
+        avatar(t.nick, t.color) +
+        '<span class="trow-who"><span class="trow-nick">' + esc(t.nick) + '</span><span class="trow-wait">' + t.wait + '</span></span>' +
+        '<span class="trow-tempo">' + t.tempo + '</span>' +
+        '<span class="trow-color">' + cap + SIDE[t.side] + '</span>' +
+      '</button></li>';
+    }).join('');
+  }
+  $('#tableList').addEventListener('click', function (e) { if (e.target.closest('.trow')) setScreen('game', true); });
+  $$('[data-create]').forEach(function (b) { b.addEventListener('click', function () { toast('Tu otwiera się arkusz „Nowy stół”: tempo i kolor, jak w UX 0001 §3.1.', true); }); });
+
+  function renderPark() {
+    $('#parkList').innerHTML = park.map(function (p) {
+      return '<li>' + avatar(p[0], p[1], 'av-sm') + '<span><span class="park-nick" style="display:block">' + esc(p[0]) + '</span><span class="park-status">' + p[2] + '</span></span></li>';
+    }).join('');
+  }
+  function renderMe() {
+    $('#chipAv').innerHTML = avatar(me.nick, me.color, 'av-sm');
+    $('#chipName').textContent = me.nick;
+    $('#meCardNick').textContent = me.nick;
+    $$('[data-me-nick]').forEach(function (el) { el.textContent = me.nick; });
+    $('#meBar [data-av]').innerHTML = avatar(me.nick, me.color);
+    $('#meClock').setAttribute('aria-label', 'Twój zegar');
+  }
+
+  /* ---------- Arkusze i dialogi ---------- */
+  var scrim = $('#scrim'), openLayer = null, lastFocus = null;
+  var FOCUSABLE = 'button:not([disabled]), [href], input, [tabindex]:not([tabindex="-1"])';
+  function openSheet(el, focusEl) {
+    if (openLayer) closeSheet(true);
+    lastFocus = document.activeElement;
+    openLayer = el;
+    el.classList.add('open');
+    scrim.classList.add('on');
+    setTimeout(function () { (focusEl || $(FOCUSABLE, el)).focus({ preventScroll: true }); }, 30);
+  }
+  function closeSheet(silent) {
+    if (!openLayer) return;
+    openLayer.classList.remove('open');
+    scrim.classList.remove('on');
+    openLayer = null;
+    if (!silent && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  scrim.addEventListener('click', function () { if (openLayer && openLayer.id !== 'confirm') closeSheet(); });
+  $$('[data-close]').forEach(function (b) { b.addEventListener('click', function () { closeSheet(); }); });
+  document.addEventListener('keydown', function (e) {
+    if (!openLayer) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+    if (e.key === 'Tab') {
+      var f = $$(FOCUSABLE, openLayer).filter(function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  var toastTimer;
+  function toast(msg, bottom) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.toggle('bottom', !!bottom);
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3200);
+  }
+  function say(msg) { var l = $('#live'); l.textContent = ''; setTimeout(function () { l.textContent = msg; }, 30); }
+
+  /* ---------- Edytor nicku ---------- */
+  var TAKEN = ['babcia_hela', 'pan_rysio', 'majka-88', 'ola', 'zbyszek_z_trzepaka', 'teściowa_krysia'];
+  var nickInput = $('#nickInput');
+  function validate(v) {
+    v = v.trim();
+    if (!v.length) return { err: 'Wpisz nick, żeby inni wiedzieli, z kim grają.' };
+    var bad = v.match(/[^\p{L}\p{N}_-]/u);
+    if (bad) return { err: bad[0] === ' ' || /\s/.test(bad[0]) ? 'Spacja nie przejdzie. Zamiast niej wstaw _ albo -.' : 'Znak „' + bad[0] + '” nie przejdzie. Użyj liter, cyfr, _ albo -.' };
+    if (v.length < 3) return { err: 'Za krótki. Nick musi mieć co najmniej 3 znaki.' };
+    if (TAKEN.indexOf(v.toLowerCase()) > -1) {
+      var base = v.slice(0, 11);
+      var sugg = [base + '_z_parku', v.slice(0, 17) + '_44'];
+      if (/hela/i.test(v)) sugg.push('Hela-od-warcabów');
+      return { err: 'Ten nick jest zajęty. Może któryś z tych?', sugg: sugg };
+    }
+    return { ok: v };
+  }
+  function nickUpdate() {
+    var v = nickInput.value, r = validate(v);
+    $('#nickCount').textContent = v.trim().length + '/20';
+    var errEl = $('#nickErr');
+    errEl.classList.toggle('on', !!r.err);
+    $('#nickErrText').textContent = r.err || '';
+    nickInput.setAttribute('aria-invalid', r.err ? 'true' : 'false');
+    $('#nickSave').setAttribute('aria-disabled', r.err ? 'true' : 'false');
+    $('#nickSugg').innerHTML = (r.sugg || []).map(function (s) { return '<button type="button" class="chip">' + esc(s) + '</button>'; }).join('');
+    var shown = r.ok || me.nick;
+    $('#prevNick').textContent = shown;
+    $('#prevAv').innerHTML = avatar(shown, me.color);
+  }
+  nickInput.addEventListener('input', nickUpdate);
+  $('#nickSugg').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (!c) return;
+    nickInput.value = c.textContent; nickUpdate(); nickInput.focus();
+  });
+  $('#nickForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = validate(nickInput.value);
+    if (r.err) { nickInput.focus(); return; }
+    me.nick = r.ok; renderMe(); closeSheet(); toast('Nick zapisany', true);
+  });
+  function openNick(prefill) {
+    nickInput.value = prefill == null ? me.nick : prefill;
+    nickUpdate();
+    openSheet($('#nickSheet'), nickInput);
+  }
+  $('#nickChip').addEventListener('click', function () { openNick(); });
+  $('#meCardBtn').addEventListener('click', function () { openNick(); });
+
+  /* ---------- Plansza ---------- */
+  var FILES = 'abcdefgh';
+  var pieces = new Map(), pid = 0;
+  function put(list, c, k) { list.forEach(function (s) { pieces.set(s, { id: 'p' + (pid++), c: c, k: k }); }); }
+  put(['a1', 'b2', 'd2', 'h2', 'c3', 'e3', 'g3', 'f4'], 'w', false);
+  put(['b6'], 'w', true);
+  put(['a7', 'd8', 'g7', 'h8', 'f6', 'h6'], 'b', false);
+  put(['g5'], 'b', true);
+  var turn = 'w', selected = 'c3', lastMove = ['e7', 'f6'], focusSq = 'c3', over = false, busy = false, drawSent = false;
+  var moveLog = [['c3–d4', 'f6–g5'], ['g3–h4', 'b6–a5'], ['d4–c5', 'd6:b4'], ['a3:c5', 'g7–f6'], ['b2–a3', 'h8–g7'], ['h4:f6', 'e7:g5'], ['a5–b4', 'a7–b6'], ['c5:a7', 'h6–g5'], ['a7–b8 D', 'g5:e3'], ['f2:d4', 'f6–e5'], ['d4:f6', 'g7:e5'], ['d2–e3', 'c7–d6'], ['b8:e5', 'b8–a7'], ['e5–b6 D', 'e7–f6']];
+
+  function xy(sq) { return [FILES.indexOf(sq[0]), 8 - +sq.slice(1)]; }
+  function at(f, r) { return (f < 0 || f > 7 || r < 1 || r > 8) ? null : FILES[f] + r; }
+  function isDark(f, r) { return (f + r) % 2 === 1; }
+  function movesFor(sq) {
+    var p = pieces.get(sq); if (!p) return [];
+    var f = FILES.indexOf(sq[0]), r = +sq.slice(1), out = [];
+    var dirs = p.k ? [[1, 1], [1, -1], [-1, 1], [-1, -1]] : (p.c === 'w' ? [[1, 1], [-1, 1]] : [[1, -1], [-1, -1]]);
+    dirs.forEach(function (d) {
+      var ff = f + d[0], rr = r + d[1];
+      for (;;) { var s = at(ff, rr); if (!s || pieces.has(s)) break; out.push(s); if (!p.k) break; ff += d[0]; rr += d[1]; }
+    });
+    return out;
+  }
+
+  var svg = $('#boardSvg');
+  (function buildBoard() {
+    var s = '<g>';
+    for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) {
+      var r = 8 - y;
+      s += '<rect x="' + x * 100 + '" y="' + y * 100 + '" width="100" height="100" fill="url(#' + (isDark(x, r) ? 'terrD' : 'terrL') + ')"/>';
+    }
+    s += '</g><g>';
+    for (var i = 0; i < 8; i++) {
+      var dark1 = isDark(i, 1), darkA = isDark(0, 8 - i);
+      s += '<text class="coord" x="' + (i * 100 + 93) + '" y="792" text-anchor="end" fill="' + (dark1 ? '#FFFFFF' : '#4A4F4C') + '">' + FILES[i] + '</text>';
+      s += '<text class="coord" x="7" y="' + (i * 100 + 25) + '" fill="' + (darkA ? '#FFFFFF' : '#4A4F4C') + '">' + (8 - i) + '</text>';
+    }
+    s += '</g><g id="marks"></g><g id="pcs"></g>';
+    svg.innerHTML = s;
+    var cells = $('#cells'), html = '';
+    for (var yy = 0; yy < 8; yy++) {
+      html += '<div class="row" role="row">';
+      for (var xx = 0; xx < 8; xx++) {
+        var sq = at(xx, 8 - yy);
+        html += isDark(xx, 8 - yy) ? '<div class="cell" role="gridcell" tabindex="-1" data-sq="' + sq + '"></div>' : '<div class="cell" aria-hidden="true"></div>';
+      }
+      html += '</div>';
+    }
+    cells.innerHTML = html;
+  })();
+
+  function pieceName(p) { return (p.c === 'w' ? 'biał' : 'czarn') + (p.k ? 'a damka' : 'y pion'); }
+  function render(moveDur) {
+    var hints = selected ? movesFor(selected) : [];
+    var m = '';
+    lastMove.forEach(function (sq) {
+      var c = xy(sq);
+      m += '<rect x="' + c[0] * 100 + '" y="' + c[1] * 100 + '" width="100" height="100" fill="rgb(240 162 28 / .25)"/>' +
+           '<rect x="' + (c[0] * 100 + 4) + '" y="' + (c[1] * 100 + 4) + '" width="92" height="92" fill="none" stroke="#FFFFFF" stroke-width="6"/>';
+    });
+    hints.forEach(function (sq) {
+      var c = xy(sq);
+      m += '<circle cx="' + (c[0] * 100 + 50) + '" cy="' + (c[1] * 100 + 50) + '" r="15" fill="#FFFFFF" stroke="#1E2328" stroke-width="3.5" filter="url(#chalk)"/>';
+    });
+    $('#marks', svg).innerHTML = m;
+
+    var layer = $('#pcs', svg), alive = {};
+    pieces.forEach(function (p, sq) {
+      alive[p.id] = 1;
+      var g = layer.querySelector('[data-id="' + p.id + '"]');
+      if (!g) {
+        g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', 'pc'); g.setAttribute('data-id', p.id);
+        g.innerHTML = '<g class="lift"><circle class="ring" cx="50" cy="50" r="49" fill="none" stroke="#1E2328" stroke-width="4"/><circle class="ring" cx="50" cy="50" r="45" fill="none" stroke="#FFFFFF" stroke-width="6"/><use width="100" height="100"/></g>';
+        layer.appendChild(g);
+      }
+      var c = xy(sq);
+      g.style.transitionDuration = moveDur && !reduced.matches ? moveDur : '';
+      g.style.transform = 'translate(' + c[0] * 100 + 'px,' + c[1] * 100 + 'px)';
+      g.querySelector('use').setAttribute('href', '#' + (p.k ? 'king-' : 'cap-') + p.c);
+      g.classList.toggle('sel', sq === selected);
+    });
+    $$('.pc', layer).forEach(function (g) { if (!alive[g.getAttribute('data-id')]) g.remove(); });
+
+    $$('.cell[data-sq]').forEach(function (cell) {
+      var sq = cell.dataset.sq, p = pieces.get(sq), label = sq + ', ';
+      label += p ? pieceName(p) : 'puste';
+      if (sq === selected) label += p && p.k ? ', zaznaczona' : ', zaznaczony';
+      if (hints.indexOf(sq) > -1) label += ', możliwy ruch';
+      if (lastMove.indexOf(sq) > -1) label += ', ostatni ruch';
+      cell.setAttribute('aria-label', label);
+      cell.tabIndex = sq === focusSq ? 0 : -1;
+    });
+  }
+
+  function doMove(from, to, who) {
+    var p = pieces.get(from);
+    pieces.delete(from); pieces.set(to, p);
+    var promoted = !p.k && ((p.c === 'w' && to[1] === '8') || (p.c === 'b' && to[1] === '1'));
+    if (promoted) p.k = true;
+    lastMove = [from, to]; selected = null;
+    var note = from + '–' + to + (promoted ? ' D' : '');
+    if (p.c === 'w') moveLog.push([note, '']); else moveLog[moveLog.length - 1][1] = note;
+    renderMoves();
+    clocks[p.c] += 3000;
+    turn = p.c === 'w' ? 'b' : 'w';
+    render(who === 'me' ? '150ms' : '');
+    turnUI();
+    if (who === 'me') {
+      if (drawSent) { drawSent = false; var d = $('#drawBtn'); d.disabled = false; d.querySelector('span').textContent = 'Remis'; }
+      busy = true;
+      setTimeout(blackReply, 1500);
+    } else {
+      say('Przeciwnik: ' + note + '. Twój ruch.');
+      if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
+    }
+  }
+  function blackReply() {
+    busy = false;
+    if (over) return;
+    var cand = [];
+    pieces.forEach(function (p, sq) { if (p.c === 'b') movesFor(sq).forEach(function (t) { cand.push([sq, t]); }); });
+    if (!cand.length) return;
+    var c = cand[Math.floor(Math.random() * cand.length)];
+    doMove(c[0], c[1], 'opp');
+  }
+  function tap(sq) {
+    if (over || busy || turn !== 'w') return;
+    var p = pieces.get(sq);
+    if (selected && movesFor(selected).indexOf(sq) > -1) { doMove(selected, sq, 'me'); return; }
+    if (p && p.c === 'w') {
+      if (selected === sq) selected = null;
+      else if (movesFor(sq).length) selected = sq;
+      else { selected = null; toast('Ten pion nie ma teraz ruchu'); if (navigator.vibrate) try { navigator.vibrate([20, 40, 20]); } catch (e) {} }
+    } else selected = null;
+    render();
+  }
+  var cellsEl = $('#cells');
+  cellsEl.addEventListener('click', function (e) {
+    var c = e.target.closest('.cell[data-sq]'); if (!c) { selected = null; render(); return; }
+    focusSq = c.dataset.sq; tap(c.dataset.sq);
+  });
+  cellsEl.addEventListener('keydown', function (e) {
+    var f = FILES.indexOf(focusSq[0]), r = +focusSq.slice(1), n = null;
+    if (e.key === 'ArrowLeft') n = at(f - 2, r) || at(f - 1, r + 1);
+    else if (e.key === 'ArrowRight') n = at(f + 2, r) || at(f + 1, r - 1);
+    else if (e.key === 'ArrowUp') n = at(f + 1, r + 1) || at(f - 1, r + 1);
+    else if (e.key === 'ArrowDown') n = at(f - 1, r - 1) || at(f + 1, r - 1);
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(focusSq); focusCell(); return; }
+    else if (e.key === 'Escape') { selected = null; render(); focusCell(); return; }
+    else return;
+    e.preventDefault();
+    if (n) { focusSq = n; render(); focusCell(); }
+  });
+  function focusCell() { var c = $('.cell[data-sq="' + focusSq + '"]'); if (c) c.focus(); }
+
+  function renderMoves() {
+    $('#movesList').innerHTML = moveLog.map(function (m, i) {
+      var last = i === moveLog.length - 1;
+      var curW = last && !m[1], curB = last && m[1];
+      return '<li><span class="n">' + (i + 1) + '.</span><span' + (curW ? ' class="cur"' : '') + '>' + m[0] + '</span><span' + (curB ? ' class="cur"' : '') + '>' + (m[1] || '') + '</span></li>';
+    }).join('');
+    var ml = $('#movesList'); ml.scrollTop = ml.scrollHeight;
+  }
+
+  /* ---------- Zegary i tura ---------- */
+  var clocks = { w: 298000, b: 221000 }, lastTick = performance.now();
+  function fmt(ms) {
+    ms = Math.max(0, ms);
+    if (ms < 10000) return (Math.floor(ms / 100) / 10).toFixed(1).replace('.', ',');
+    var s = Math.floor(ms / 1000);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  function paintClock(el, ms, active) {
+    el.querySelector('[data-time]').textContent = fmt(ms);
+    el.classList.toggle('active', active && ms >= 10000);
+    el.classList.toggle('low', ms < 10000);
+  }
+  function turnUI() {
+    var mine = turn === 'w' && !over;
+    $('#meBar').dataset.active = String(mine);
+    $('#oppBar').dataset.active = String(turn === 'b' && !over);
+    $('#meBar [data-status]').textContent = over ? 'Koniec partii' : (mine ? 'Twój ruch' : 'grasz białymi');
+    $('#oppBar [data-status]').textContent = over ? 'Koniec partii' : (turn === 'b' ? 'Ruch przeciwnika' : 'gra czarnymi');
+    paintClock($('#meClock'), clocks.w, mine);
+    paintClock($('#oppClock'), clocks.b, turn === 'b' && !over);
+    document.title = (mine ? '(Twój ruch) ' : '') + 'Partyjka';
+  }
+  setInterval(function () {
+    var now = performance.now(), dt = now - lastTick; lastTick = now;
+    if (over || $('#scrGame').hidden) return;
+    clocks[turn] -= dt;
+    paintClock($('#meClock'), clocks.w, turn === 'w');
+    paintClock($('#oppClock'), clocks.b, turn === 'b');
+  }, 100);
+
+  /* ---------- Akcje partii ---------- */
+  var cfAction = null;
+  function confirmDlg(title, text, ok, cancel, action) {
+    $('#cfTitle').textContent = title; $('#cfText').textContent = text;
+    $('#cfOk').textContent = ok; $('#cfCancel').textContent = cancel;
+    cfAction = action;
+    openSheet($('#confirm'), $('#cfCancel'));
+  }
+  $('#cfCancel').addEventListener('click', function () { closeSheet(); });
+  $('#cfOk').addEventListener('click', function () { var a = cfAction; closeSheet(true); if (a) a(); });
+  function resign() {
+    over = true; selected = null; render(); turnUI();
+    say('Koniec partii. Przegrana przez poddanie.');
+    openSheet($('#resultSheet'), $('#rematchBtn'));
+  }
+  $('#resignBtn').addEventListener('click', function () {
+    if (over) return;
+    confirmDlg('Poddać partię?', 'Wygrana przypadnie przeciwnikowi. Tej decyzji nie da się cofnąć.', 'Poddaj się', 'Graj dalej', resign);
+  });
+  function leave() {
+    if (over) { setScreen('lobby', true); return; }
+    confirmDlg('Wyjść od stołu?', 'Wyjście w trakcie partii oznacza jej poddanie.', 'Wyjdź i poddaj', 'Zostań', function () { over = true; setScreen('lobby', true); });
+  }
+  $('#leaveBtn').addEventListener('click', leave);
+  $('#menuLeave').addEventListener('click', function () { closeSheet(true); leave(); });
+  $('#drawBtn').addEventListener('click', function () {
+    if (over || drawSent) return;
+    drawSent = true; this.disabled = true; this.querySelector('span').textContent = 'Wysłano';
+    toast('Propozycja remisu wysłana');
+  });
+  $('#logBtn').addEventListener('click', function () {
+    openSheet($('#logSheet'));
+    var b = this.querySelector('.badge'); if (b) b.remove();
+  });
+  $('#menuBtn').addEventListener('click', function () { openSheet($('#menuSheet')); });
+  $('#rematchBtn').addEventListener('click', function () { this.textContent = 'Czekamy na zgodę przeciwnika'; this.setAttribute('aria-disabled', 'true'); });
+  $$('[data-to-lobby]').forEach(function (b) { b.addEventListener('click', function () { closeSheet(true); setScreen('lobby', true); }); });
+  $$('.seg [role="radio"]').forEach(function (b) { b.addEventListener('click', function () { $$('[role="radio"]', b.parentNode).forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); }); }); });
+  $$('.switch').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true')); }); });
+
+  /* zakładki szuflady */
+  var tabs = [$('#tabMoves'), $('#tabChat')];
+  function selectTab(t) {
+    tabs.forEach(function (x) {
+      var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      $('#' + x.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var o = tabs[tabs.indexOf(t) ^ 1]; selectTab(o); o.focus(); }
+    });
+  });
+
+  var msgs = [['Babcia_Hela', 'Dzień dobry! Gramy do trzech wygranych?'], ['kuba_z_bloku', 'Jasne, powodzenia!'], ['Babcia_Hela', 'Uważaj na moją damkę na g5.']];
+  function renderMsgs() {
+    $('#msgs').innerHTML = msgs.map(function (m) { var mine = m[0] === 'kuba_z_bloku' || m[0] === me.nick; return '<li' + (mine ? ' class="mine"' : '') + '><b>' + esc(mine ? me.nick : m[0]) + (mine ? ' (ty)' : '') + '</b>' + esc(m[1]) + '</li>'; }).join('');
+  }
+  $('#composer').addEventListener('submit', function (e) {
+    e.preventDefault(); var i = $('#chatInput'), v = i.value.trim(); if (!v) return;
+    msgs.push([me.nick, v]); i.value = ''; renderMsgs();
+  });
+
+  /* ---------- Ekrany i motyw ---------- */
+  function setScreen(name, push) {
+    closeSheet(true);
+    var game = name === 'game';
+    $('#scrLobby').hidden = game;
+    $('#scrGame').hidden = !game;
+    $$('.demo [data-screen]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.screen === name)); });
+    if (name === 'nick') openNick('Babcia_Hela');
+    if (game) {
+      if (over) { over = false; turn = 'w'; clocks = { w: 300000, b: 300000 }; }
+      render(); turnUI();
+    } else document.title = 'Partyjka';
+    if (push) { params.set('screen', name); history.replaceState(null, '', '?' + params.toString()); }
+    window.scrollTo(0, 0);
+  }
+  $$('.demo [data-screen]').forEach(function (b) { b.addEventListener('click', function () { setScreen(b.dataset.screen, true); }); });
+  function paintThemeBtn() {
+    var dark = root.dataset.theme === 'dark';
+    var b = $('#themeBtn'); b.textContent = dark ? 'Jasny' : 'Ciemny'; b.setAttribute('aria-label', dark ? 'Włącz jasny motyw' : 'Włącz ciemny motyw');
+  }
+  $('#themeBtn').addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.themeFixed = '1';
+    params.set('theme', root.dataset.theme); history.replaceState(null, '', '?' + params.toString());
+    paintThemeBtn();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    if (root.dataset.themeFixed) return;
+    root.dataset.theme = e.matches ? 'dark' : 'light'; paintThemeBtn();
+  });
+
+  /* Na desktopie szuflada jest zwykłym panelem, nie dialogiem */
+  var lg = matchMedia('(min-width: 1024px)');
+  function syncLogRole() {
+    var s = $('#logSheet');
+    if (lg.matches) { s.removeAttribute('role'); s.removeAttribute('aria-modal'); s.setAttribute('aria-label', 'Ruchy i czat'); if (openLayer === s) closeSheet(true); }
+    else { s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.removeAttribute('aria-label'); }
+  }
+  lg.addEventListener('change', syncLogRole);
+  syncLogRole();
+
+  /* ---------- Start ---------- */
+  renderGames(); renderTables(); renderPark(); renderMe(); renderMoves(); renderMsgs();
+  $('#oppBar [data-av]').innerHTML = avatar('Babcia_Hela', 'red');
+  paintThemeBtn();
+  var s = params.get('screen');
+  setScreen(s === 'nick' || s === 'game' ? s : 'lobby');
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('no-anim'); }); });
+})();
+</script>
+</body>
+</html>

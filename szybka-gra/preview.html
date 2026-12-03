@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szybka gra: podgląd 12 ramek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+<style>
+  :root { --bg: #EFEBED; --ink: #2A1B26; --muted: #6E5F69; --accent: #C0275B; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 32px 72px; background: var(--bg); color: var(--ink); font: 420 16px/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
+  header, section { max-width: 1440px; margin: 0 auto; }
+  header { margin-bottom: 40px; }
+  h1 { margin: 0; font-size: 56px; line-height: 1; font-weight: 760; font-stretch: 84%; letter-spacing: -.03em; }
+  header p { margin: 12px 0 0; max-width: 70ch; color: var(--muted); }
+  a { color: var(--accent); }
+  section { margin-bottom: 56px; }
+  h2 { margin: 0 0 16px; font-size: 28px; font-weight: 700; font-stretch: 90%; }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .phone iframe { display: block; width: 360px; height: 740px; border: 0; border-radius: 12px; box-shadow: 0 0 0 1px #C9BEC5; background: #fff; }
+  .desk { width: 640px; height: 400px; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px #C9BEC5; }
+  .desk iframe { display: block; width: 1280px; height: 800px; border: 0; transform: scale(.5); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Szybka gra</h1>
+  <p>Kierunek dla Partyjki: jedna decyzja na ekran. Lobby zaczyna się od „Zagraj teraz” dla wybranej gry, a system sam dosadza do czekającego stołu albo zakłada nowy. Stoły i własne tempo to druga warstwa. Każdy ekran w 360×740 i 1280×800 (desktop w skali 50%), jasny i ciemny. Pełna makieta ze stanami: <a href="index.html">index.html</a>.</p>
+</header>
+<main id="frames"></main>
+<script>
+  var screens = [['lobby', 'Lobby'], ['nick', 'Edytor nicku'], ['game', 'Partia warcabów']];
+  var themes = [['light', 'jasny'], ['dark', 'ciemny']];
+  var out = '';
+  screens.forEach(function (s) {
+    out += '<section><h2>' + s[1] + '</h2><div class="row">';
+    themes.forEach(function (t) {
+      var src = 'index.html?screen=' + s[0] + '&theme=' + t[0] + '&chrome=0';
+      out += '<figure class="phone"><iframe loading="lazy" src="' + src + '" title="' + s[1] + ', telefon 360×740, motyw ' + t[1] + '"></iframe><figcaption>Telefon 360×740, motyw ' + t[1] + '</figcaption></figure>';
+    });
+    themes.forEach(function (t) {
+      var src = 'index.html?screen=' + s[0] + '&theme=' + t[0] + '&chrome=0';
+      out += '<figure><div class="desk"><iframe loading="lazy" tabindex="-1" src="' + src + '" title="' + s[1] + ', desktop 1280×800, motyw ' + t[1] + '"></iframe></div><figcaption>Desktop 1280×800 (skala 50%), motyw ' + t[1] + '</figcaption></figure>';
+    });
+    out += '</div></section>';
+  });
+  document.getElementById('frames').innerHTML = out;
+</script>
+</body>
+</html>

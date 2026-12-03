@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partyjka, kierunek „Atlas”: tablica prezentacyjna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Besley:ital,wght@0,700..800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#E4E8D6;--ink:#1F2A55;--muted:#4A5474;--malina:#C2305F;--teal:#0E6E6E}
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 24px 64px;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;line-height:1.5}
+  header{max-width:72ch;margin-bottom:32px}
+  h1{font-family:Besley,Georgia,serif;font-weight:800;font-size:40px;line-height:1.1;margin:0;text-shadow:-2px 2px 0 rgb(194 48 95 / .5)}
+  header p{margin:10px 0 0;color:var(--muted)}
+  h2{font-family:Besley,Georgia,serif;font-weight:700;font-size:26px;margin:48px 0 16px;padding-top:16px;border-top:2px solid var(--ink)}
+  .row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+  figure{margin:0}
+  figcaption{font-size:14px;margin-top:8px;color:var(--muted)}
+  figcaption b{color:var(--ink)}
+  .frame{position:relative;border:2px solid var(--ink);background:#fff;overflow:hidden}
+  .frame::after{content:"";position:absolute;inset:0;pointer-events:none}
+  .m{width:364px;height:744px}
+  .m iframe{width:360px;height:740px;border:0;display:block}
+  .d{width:644px;height:404px}
+  .d iframe{width:1280px;height:800px;border:0;display:block;transform:scale(.5);transform-origin:0 0}
+  .l{width:426px;height:199px}
+  .l iframe{width:844px;height:390px;border:0;display:block;transform:scale(.5);transform-origin:0 0}
+  a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kierunek „Atlas”</h1>
+  <p>Stary atlas ptaków wydrukowany na risografie: chłodny papier, trzy farby (granat, staw, malina) z lekko przesuniętym pasowaniem. Każda ramka to żywy <a href="index.html">index.html</a>; desktop i telefon w poziomie są pomniejszone o połowę.</p>
+</header>
+<main id="boards"></main>
+<script>
+  const screens = [['lobby', 'Lobby'], ['nick', 'Edytor nicku'], ['game', 'Partia warcabów']];
+  const themes = [['light', 'jasny'], ['dark', 'ciemny']];
+  const out = document.getElementById('boards');
+  for (const [s, label] of screens) {
+    let html = `<section><h2>${label}</h2><div class="row">`;
+    for (const [t, tl] of themes) html += `<figure><div class="frame m"><iframe loading="lazy" title="${label}, 360×740, motyw ${tl}" src="index.html?screen=${s}&theme=${t}&chrome=0"></iframe></div><figcaption><b>360×740</b>, motyw ${tl}</figcaption></figure>`;
+    for (const [t, tl] of themes) html += `<figure><div class="frame d"><iframe loading="lazy" title="${label}, 1280×800, motyw ${tl}" src="index.html?screen=${s}&theme=${t}&chrome=0"></iframe></div><figcaption><b>1280×800</b> (skala 50%), motyw ${tl}</figcaption></figure>`;
+    if (s === 'game') for (const [t, tl] of themes) html += `<figure><div class="frame l"><iframe loading="lazy" title="${label}, 844×390, motyw ${tl}" src="index.html?screen=${s}&theme=${t}&chrome=0"></iframe></div><figcaption><b>844×390</b>, telefon w poziomie (dodatkowo), motyw ${tl}</figcaption></figure>`;
+    out.insertAdjacentHTML('beforeend', html + '</div></section>');
+  }
+</script>
+</body>
+</html>

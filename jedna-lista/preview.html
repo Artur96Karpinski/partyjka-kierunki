@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jedna lista, podgląd 12 ramek</title>
+<style>
+  body{margin:0;padding:24px;background:#3B353A;color:#F1ECEF;font-family:system-ui,sans-serif}
+  h1{font-size:20px;margin:0 0 4px}
+  p{margin:0 0 20px;color:#CFC6CC;font-size:14px}
+  .rzad{display:flex;gap:20px;align-items:flex-start;margin-bottom:32px;flex-wrap:wrap}
+  figure{margin:0}
+  figcaption{font-size:13px;margin-bottom:6px;color:#E4DCE1}
+  .ramka{overflow:hidden;border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0 / .4);background:#fff}
+  .ramka iframe{border:0;transform-origin:0 0;display:block}
+  .tel{width:180px;height:370px}
+  .tel iframe{width:360px;height:740px;transform:scale(.5)}
+  .desk{width:512px;height:320px}
+  .desk iframe{width:1280px;height:800px;transform:scale(.4)}
+</style>
+</head>
+<body>
+<h1>Kierunek „Jedna lista”</h1>
+<p>3 ekrany × 360×740 i 1280×800 × jasny i ciemny. Każda ramka to index.html z parametrem chrome=0.</p>
+<div id="siatka"></div>
+<script>
+  const ekrany = [['lobby', 'Lobby'], ['nick', 'Edytor nicku'], ['game', 'Partia']];
+  document.getElementById('siatka').innerHTML = ekrany.map(([e, n]) => '<div class="rzad">' +
+    [['light', 360], ['dark', 360], ['light', 1280], ['dark', 1280]].map(([t, w]) => {
+      const tel = w === 360;
+      return `<figure><figcaption>${n}, ${tel ? '360×740' : '1280×800'}, ${t === 'light' ? 'jasny' : 'ciemny'}</figcaption>
+        <div class="ramka ${tel ? 'tel' : 'desk'}"><iframe loading="lazy" title="${n} ${w} ${t}" src="index.html?screen=${e}&theme=${t}&chrome=0"></iframe></div></figure>`;
+    }).join('') + '</div>').join('');
+</script>
+</body>
+</html>

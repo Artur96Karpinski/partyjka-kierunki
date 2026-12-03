@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablica: podgląd 12 ramek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+  :root { --bg: #C9D9CC; --ink: #1E2B25; --muted: #46574E; --wood: #7A5A3C; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 64px; color: var(--ink);
+    background: var(--bg) repeating-linear-gradient(to bottom, transparent 0 7px, rgb(30 50 40 / .07) 7px 9px);
+    font: 400 16px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  header, section { max-width: 1420px; margin: 0 auto; }
+  header { margin-bottom: 36px; }
+  h1 { margin: 0; font: 800 64px/1 "Big Shoulders Display", "Arial Narrow", sans-serif; }
+  header p { margin: 8px 0 0; max-width: 72ch; color: var(--muted); }
+  section { margin-bottom: 56px; }
+  h2 { margin: 0 0 16px; font: 800 38px/1 "Big Shoulders Display", "Arial Narrow", sans-serif; }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .phone iframe { display: block; width: 360px; height: 740px; border: 0; background: #fff; box-shadow: 0 0 0 6px var(--wood); }
+  .desk { width: 640px; height: 400px; overflow: hidden; box-shadow: 0 0 0 4px var(--wood); }
+  .desk iframe { display: block; width: 1280px; height: 800px; border: 0; transform: scale(.5); transform-origin: 0 0; }
+  .phone { margin: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tablica</h1>
+  <p>Kierunek wizualny dla Partyjki: lobby jako filcowa tablica z wtykanymi literkami, jak menu nad ladą w barze mlecznym. Gry, stoły i zegary mówią typografią. Każdy ekran w rozmiarze 360×740 i 1280×800 (desktop pomniejszony o połowę), w jasnym i ciemnym motywie. Pełna makieta z przełącznikiem stanów: <a href="index.html">index.html</a>.</p>
+</header>
+<main id="boards"></main>
+<script>
+  var screens = [['lobby', 'Lobby'], ['nick', 'Edytor nicku'], ['game', 'Partia warcabów']];
+  var themes = [['light', 'jasny'], ['dark', 'ciemny']];
+  var out = '';
+  screens.forEach(function (s) {
+    out += '<section><h2>' + s[1] + '</h2><div class="row">';
+    themes.forEach(function (t) {
+      var src = 'index.html?screen=' + s[0] + '&theme=' + t[0] + '&chrome=0';
+      out += '<figure class="phone"><iframe loading="lazy" src="' + src + '" title="' + s[1] + ', telefon 360×740, motyw ' + t[1] + '"></iframe><figcaption>Telefon 360×740, motyw ' + t[1] + '</figcaption></figure>';
+    });
+    themes.forEach(function (t) {
+      var src = 'index.html?screen=' + s[0] + '&theme=' + t[0] + '&chrome=0';
+      out += '<figure><div class="desk"><iframe loading="lazy" src="' + src + '" title="' + s[1] + ', desktop 1280×800, motyw ' + t[1] + '" tabindex="-1"></iframe></div><figcaption>Desktop 1280×800 (skala 50%), motyw ' + t[1] + '</figcaption></figure>';
+    });
+    out += '</div></section>';
+  });
+  document.getElementById('boards').innerHTML = out;
+</script>
+</body>
+</html>

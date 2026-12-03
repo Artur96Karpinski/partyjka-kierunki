@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partyjka — „Wycinanka”, tablica podglądu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,600..900&family=Signika:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#E4E0EC;color:#241433;font:17px/1.5 "Signika",system-ui,sans-serif;padding:32px 24px 64px}
+  h1{font:850 40px/1.05 "Anybody",sans-serif;font-stretch:130%;margin:0 0 6px}
+  .lead{max-width:70ch;margin:0 0 32px;color:#5B4E6B}
+  section{margin-bottom:48px}
+  h2{font:800 24px/1.2 "Anybody",sans-serif;font-stretch:120%;margin:0 0 16px}
+  .row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+  figure{margin:0}
+  figcaption{font-size:14px;margin-top:8px;color:#5B4E6B}
+  figcaption b{color:#241433}
+  .frame{overflow:hidden;background:#fff;box-shadow:4px 4px 0 #241433;border-radius:6px}
+  .m{width:270px;height:555px}
+  .m iframe{width:360px;height:740px;transform:scale(.75);transform-origin:0 0;border:0}
+  .d{width:640px;height:400px}
+  .d iframe{width:1280px;height:800px;transform:scale(.5);transform-origin:0 0;border:0}
+  a{color:#2A44B8}
+</style>
+</head>
+<body>
+<h1>Wycinanka</h1>
+<p class="lead">Kierunek wizualny dla Partyjki: łowicka i kurpiowska wycinanka przełożona na interfejs. Każda ramka to żywy <a href="index.html">index.html</a> (kliknięcia działają). Telefon 360×740 w skali 0,75, desktop 1280×800 w skali 0,5.</p>
+<div id="out"></div>
+<script>
+  const screens=[["lobby","Lobby: siatka gier z ulubionymi i otwarte stoły"],["nick","Edytor nicku: stan błędu (spacja w nicku)"],["game","Partia warcabów 8×8: twój ruch, zaznaczony pion, podpowiedzi"]];
+  const themes=[["light","jasny"],["dark","ciemny"]];
+  let html="";
+  for(const [s,label] of screens){
+    html+=`<section><h2>${label}</h2><div class="row">`;
+    for(const [t,tl] of themes) html+=`<figure><div class="frame m"><iframe loading="lazy" title="${s}, telefon, ${tl}" src="index.html?screen=${s}&theme=${t}&tools=0"></iframe></div><figcaption><b>Telefon 360×740</b>, motyw ${tl}</figcaption></figure>`;
+    for(const [t,tl] of themes) html+=`<figure><div class="frame d"><iframe loading="lazy" title="${s}, desktop, ${tl}" src="index.html?screen=${s}&theme=${t}&tools=0"></iframe></div><figcaption><b>Desktop 1280×800</b>, motyw ${tl}</figcaption></figure>`;
+    html+=`</div></section>`;
+  }
+  document.getElementById("out").innerHTML=html;
+</script>
+</body>
+</html>
